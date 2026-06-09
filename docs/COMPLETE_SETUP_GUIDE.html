@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🚀 Complete Bot Setup Guide — Step by Step</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    :root {
+      --bg:#0b0b1a; --bg2:#11112a; --card:#15153a; --border:rgba(99,102,241,0.12);
+      --accent:#6366f1; --grad:linear-gradient(135deg,#6366f1,#8b5cf6,#d946ef);
+      --text:#f0f0f8; --text2:#a0a0c8; --muted:#606088;
+      --green:#22c55e; --yellow:#f59e0b; --red:#ef4444;
+    }
+    body { font-family:'Inter',sans-serif; background:var(--bg); color:var(--text); line-height:1.7; }
+    .container { max-width:900px; margin:0 auto; padding:20px; }
+    .hero { text-align:center; padding:50px 20px 40px; border-radius:24px; background:linear-gradient(160deg,rgba(99,102,241,0.08),transparent); border:1px solid var(--border); margin-bottom:40px; }
+    .hero h1 { font-size:2.4em; font-weight:900; background:var(--grad); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+    .hero p { color:var(--text2); margin-top:10px; }
+    .step { background:var(--card); border:1px solid var(--border); border-radius:18px; padding:28px; margin-bottom:24px; transition:all .3s; }
+    .step:hover { border-color:rgba(99,102,241,0.3); transform:translateY(-2px); }
+    .step-num { display:inline-flex; align-items:center; gap:8px; padding:6px 18px; background:rgba(99,102,241,0.12); border:1px solid rgba(99,102,241,0.2); border-radius:100px; font-size:0.8em; font-weight:700; color:#a5b4fc; letter-spacing:.5px; margin-bottom:14px; }
+    .step h2 { font-size:1.2em; font-weight:700; margin-bottom:12px; }
+    .step ul, .step ol { margin-left:20px; color:var(--text2); }
+    .step li { margin-bottom:8px; }
+    .code { background:#0a0a1a; border:1px solid #2a2a4a; border-radius:10px; padding:14px 18px; font-family:'JetBrains Mono',monospace; font-size:0.85em; margin:10px 0; overflow-x:auto; color:#c4b5fd; }
+    .code .comment { color:var(--muted); }
+    .code .cmd { color:#22c55e; }
+    .success { padding:14px 18px; background:rgba(34,197,94,0.06); border:1px solid rgba(34,197,94,0.15); border-radius:10px; margin:10px 0; color:var(--text2); }
+    .success strong { color:var(--green); }
+    .warning { padding:14px 18px; background:rgba(245,158,11,0.06); border:1px solid rgba(245,158,11,0.15); border-radius:10px; margin:10px 0; color:var(--text2); }
+    .warning strong { color:var(--yellow); }
+    .tip { padding:14px 18px; background:rgba(99,102,241,0.06); border:1px solid rgba(99,102,241,0.12); border-radius:10px; margin:10px 0; font-size:0.9em; color:var(--text2); }
+    .tip strong { color:#a5b4fc; }
+    .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:10px 0; }
+    .card { padding:16px; background:rgba(255,255,255,0.02); border:1px solid var(--border); border-radius:12px; }
+    .card h4 { font-size:0.9em; font-weight:700; margin-bottom:6px; }
+    .card p { font-size:0.82em; color:var(--text2); line-height:1.5; }
+    .btn { display:inline-block; padding:10px 22px; background:var(--grad); border-radius:10px; color:white; font-weight:600; text-decoration:none; margin:6px 0; transition:all .3s; font-size:0.9em; }
+    .btn:hover { transform:translateY(-2px); box-shadow:0 6px 25px rgba(99,102,241,0.3); }
+    .divider { text-align:center; padding:10px 0; color:var(--muted); font-size:0.8em; letter-spacing:2px; }
+    .footer { text-align:center; padding:30px; border-top:1px solid var(--border); margin-top:30px; color:var(--muted); font-size:0.82em; }
+    .footer .grad { background:var(--grad); -webkit-background-clip:text; -webkit-text-fill-color:transparent; font-weight:700; }
+    table { width:100%; border-collapse:collapse; margin:12px 0; font-size:0.85em; }
+    th, td { padding:10px 14px; text-align:left; border-bottom:1px solid var(--border); }
+    th { color:var(--text2); font-weight:600; background:rgba(99,102,241,0.06); }
+    td { color:var(--text2); }
+    @media(max-width:600px) { .grid-2 { grid-template-columns:1fr; } .hero h1 { font-size:1.6em; } }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- ===== HERO ===== -->
+  <div class="hero">
+    <h1>🚀 COMPLETE BOT SETUP GUIDE</h1>
+    <p>Step-by-step — Bot banane se lekar 24/7 hosting tak | Total Time: 1-2 hours</p>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- PART 1: BOT APPLICATION -->
+  <!-- ============================================================ -->
+  <div class="divider">━━ Part 1 ━━ DISCORD APPLICATION BANAO ━━</div>
+
+  <div class="step">
+    <div class="step-num">📋 Step 1</div>
+    <h2>Discord Developer Portal Mein Jao</h2>
+    <p style="color:var(--text2);margin-bottom:12px;">Sabse pehle bot banane ke liye Discord Developer Portal mein jana hoga:</p>
+    <a href="https://discord.com/developers/applications" target="_blank" class="btn">🔗 Developer Portal Kholo</a>
+    <ol style="margin-top:12px;">
+      <li>Button pe click karo → Portal khulega</li>
+      <li>Apne Discord account se login karo</li>
+      <li><strong>"New Application"</strong> button pe click karo (top right)</li>
+    </ol>
+    <div class="tip">💡 Application ka naam kuch bhi rakho — jaise <strong>"Ansh Elite Bot"</strong></div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">🤖 Step 2</div>
+    <h2>Bot Banao + Token Lo ⭐</h2>
+    <ol>
+      <li>Left sidebar mein <strong>"Bot"</strong> tab pe click karo</li>
+      <li><strong>"Add Bot" → "Yes, do it!"</strong> pe click karo</li>
+      <li><strong>"Reset Token"</strong> button pe click karo</li>
+      <li>Jo <strong>token</strong> dikhe, use <strong>copy</strong> karo (kisi ko mat dena!)</li>
+    </ol>
+    <div class="warning">⚠️ <strong>Teeno Gateway Intents ON karo!</strong><br>
+      ✅ PRESENCE INTENT<br>
+      ✅ SERVER MEMBERS INTENT<br>
+      ✅ MESSAGE CONTENT INTENT
+    </div>
+    <div class="code">DISCORD_TOKEN=paste_your_token_here <span class="comment"># Isko .env mein dalna hai</span></div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- PART 2: SERVER MEIN ADD KARO -->
+  <!-- ============================================================ -->
+  <div class="divider">━━ Part 2 ━━ BOT KO SERVER MEIN ADD KARO ━━</div>
+
+  <div class="step">
+    <div class="step-num">🔗 Step 3</div>
+    <h2>Bot ko Invite Karo (OAuth2 URL)</h2>
+    <ol>
+      <li>Left sidebar mein <strong>"OAuth2" → "URL Generator"</strong> mein jao</li>
+      <li><strong>Scopes</strong> mein ye select karo: ✅ <code>bot</code> ✅ <code>applications.commands</code></li>
+      <li><strong>Bot Permissions</strong> mein <strong>"Administrator"</strong> select karo</li>
+      <li>Neeche jo <strong>URL</strong> generate hua, use copy karo</li>
+      <li>Us URL ko <strong>browser mein kholo</strong></li>
+      <li>Apna server select karo (<strong>"Ansh's Server"</strong>)</li>
+      <li><strong>"Authorize"</strong> pe click karo</li>
+    </ol>
+    <div class="success">✅ <strong>Bot server mein aa gaya! 🎉</strong> Discord mein tum bot ko online dekhoge.</div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">🆔 Step 4</div>
+    <h2>Client ID aur Server ID lo</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h4>🆔 CLIENT ID</h4>
+        <p>Left sidebar → <strong>"OAuth2" → "General"</strong> → <strong>"Client ID"</strong> copy karo</p>
+      </div>
+      <div class="card">
+        <h4>🏠 GUILD/SERVER ID</h4>
+        <p>Discord app mein jaao → <strong>Settings → Advanced → Developer Mode ON</strong><br>
+        Apne server name pe right-click → <strong>"Copy Server ID"</strong></p>
+      </div>
+      <div class="card">
+        <h4>👑 OWNER ID (TERI ID)</h4>
+        <p>Apne <strong>name pe right-click</strong> → <strong>"Copy User ID"</strong><br>
+        Ye teri personal ID hai — security DMs yahin aayenge</p>
+      </div>
+      <div class="card">
+        <h4>🔑 BOT TOKEN</h4>
+        <p>Pehle Step 2 mein copy kiya tha na? Wohi hai!</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- PART 3: .ENV FILE -->
+  <!-- ============================================================ -->
+  <div class="divider">━━ Part 3 ━━ .ENV FILE SETUP ━━</div>
+
+  <div class="step">
+    <div class="step-num">📝 Step 5</div>
+    <h2>.env file bharo</h2>
+    <p style="color:var(--text2);margin-bottom:10px;">Project folder mein <code>.env.example</code> ko <code>.env</code> rename karo, phir ye sab daalo:</p>
+    <div class="code">
+<span class="comment"># Discord Bot Credentials (Zaroori)</span><br>
+DISCORD_TOKEN=abc123...           <span class="comment"># Step 2 se</span><br>
+CLIENT_ID=123456789              <span class="comment"># Step 4 se</span><br>
+GUILD_ID=987654321               <span class="comment"># Step 4 se (Ansh's Server ki ID)</span><br>
+OWNER_ID=1122334455              <span class="comment"># Step 4 se (TERI Discord ID)</span><br><br>
+<span class="comment"># Password (Default: iamlight86928)</span><br>
+BOT_PASSWORD=iamlight86928       <span class="comment"># Change bhi kar sakta hai</span><br><br>
+<span class="comment"># YouTube API (Optional — baad mein)</span><br>
+YOUTUBE_API_KEY=<span class="comment"># YouTube alerts ke liye</span><br>
+YOUTUBE_CHANNEL_ID=UC...        <span class="comment"># Teri YT channel ID</span>
+    </div>
+    <div class="success">✅ <strong>.env file ready! Ab bot start karne ke liye taiyaar.</strong></div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- PART 4: BOT START KARO -->
+  <!-- ============================================================ -->
+  <div class="divider">━━ Part 4 ━━ BOT START KARO (Pehle Apne PC Se) ━━</div>
+
+  <div class="step">
+    <div class="step-num">🚀 Step 6</div>
+    <h2>NPM Install aur Bot Start</h2>
+    <p style="color:var(--text2);margin-bottom:10px;">Terminal mein ye commands chalao:</p>
+    <div class="code">
+<span class="cmd">cd discord-bot</span><br>
+<span class="cmd">npm install</span><br>
+<span class="cmd">npm start</span>
+    </div>
+    <p style="color:var(--text2);margin:10px 0;">Output kuch aisa dikhega:</p>
+    <div class="code">
+✅ Loaded 19 commands<br>
+🔒 Security ACTIVE — Only authorized server: Ansh's Server (987654321)<br>
+👑 Owner ID configured: 1122334455<br>
+🎵 Music player loaded<br>
+✅ Bot is online! Logged in as Ansh Elite Bot#1234
+    </div>
+    <div class="success">🎉 <strong>BOT ONLINE HAI!</strong> Discord mein jaa kar dekh — bot green dikhega 🟢</div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- PART 5: SERVER SETUP -->
+  <!-- ============================================================ -->
+  <div class="divider">━━ Part 5 ━━ BOT SE SERVER BANWAO ━━</div>
+
+  <div class="step">
+    <div class="step-num">🏗️ Step 7</div>
+    <h2>/setup_server — Auto Create Poora Server! 🚀</h2>
+    <p style="color:var(--text2);margin-bottom:10px;">Discord mein jaa kar ye slash command run karo:</p>
+    <div class="code">
+<span class="cmd">/setup_server include_recommended: True</span>
+    </div>
+    <p style="color:var(--text2);margin:10px 0;"><strong>Ye command auto-create karega:</strong></p>
+    <table>
+      <tr><th>Category</th><th>Channels</th></tr>
+      <tr><td>📜 INFORMATION</td><td>#rules, #announcements, #self-roles, #links, #verify, #server-info</td></tr>
+      <tr><td>💬 COMMUNITY</td><td>#general-chat, #media-gallery, #bot-commands, #off-topic, #giveaways</td></tr>
+      <tr><td>🎥 YOUTUBE HUB</td><td>#new-video, #sneak-peeks, #suggestions, #fan-clips, #milestones, #upload-schedule</td></tr>
+      <tr><td>🎮 GAMING ZONE</td><td>#bgmi-lounge, #valorant-hub, #minecraft-world, #other-games, #looking-to-play</td></tr>
+      <tr><td>🔊 VOICE LOBBY</td><td>Waiting Room, Duo 1-2 (2), Trio 1-2 (3), Squad 1-2 (4), AFK</td></tr>
+      <tr><td>🛠️ STAFF AREA</td><td>#staff-chat, #mod-logs, #ticket-handle, #staff-notes <span style="color:var(--red);">🔒 Private</span></td></tr>
+    </table>
+    <div class="success">✅ <strong>Server structure ready! Saare categories aur channels ban gaye.</strong></div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">⚙️ Step 8</div>
+    <h2>Baaki Settings Configure Karo</h2>
+    <p style="color:var(--text2);margin-bottom:12px;">Ye 4 commands run karo:</p>
+    <div class="grid-2">
+      <div class="code" style="font-size:0.8em;">
+/set_welcome channel: #✅┃verify<br>
+<span class="comment">→ Welcome message yahan jayega</span>
+      </div>
+      <div class="code" style="font-size:0.8em;">
+/set_autorole role: @Member<br>
+<span class="comment">→ Naye members ko basic role (ORV mat dena! Admin power mil jayegi)</span>
+      </div>
+      <div class="code" style="font-size:0.8em;">
+/set_announcements channel: #🔔┃new-video<br>
+<span class="comment">→ YouTube alerts yahan aayenge</span>
+      </div>
+      <div class="code" style="font-size:0.8em;">
+/set_levelup_channel channel: #💬┃general-chat<br>
+<span class="comment">→ Level-up notif yahan aayenge</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- PART: ORV ROLE -->
+  <!-- ============================================================ -->
+  <div class="divider">━━ Part 6 ━━ ORV ROLE &amp; ADMIN SETUP ━━</div>
+
+  <div class="step">
+    <div class="step-num">🎭 Step 9</div>
+    <h2>ORV Role Banao (Admin Power)</h2>
+    <ol>
+      <li>Discord mein <strong>Server Settings → Roles → Create Role</strong></li>
+      <li>Role name rakho: <strong>"ORV"</strong></li>
+      <li>Role color choose karo (kuch bhi)</li>
+      <li><strong>Save</strong> karo</li>
+      <li>Jin members ko power deni hai, unhe ye <strong>@ORV</strong> role assign karo</li>
+    </ol>
+    <div class="success">✅ <strong>Sirf jispe @ORV role hoga, wohi admin commands use kar payega (kick, ban, mute, setup, etc.)</strong></div>
+    <div class="tip">💡 <strong>TU (server owner)</strong> — tujhe ORV role ki zaroorat nahi. Tu hamesha sab kuch kar sakta hai!</div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- PART 7: 24/7 HOSTING -->
+  <!-- ============================================================ -->
+  <div class="divider">━━ Part 7 ━━ 24/7 HOSTING (Oracle Cloud Free) ━━</div>
+
+  <div class="step">
+    <div class="step-num">☁️ Step 10</div>
+    <h2>Oracle Cloud Account Banao</h2>
+    <ol>
+      <li>Website kholo: <a href="https://cloud.oracle.com" target="_blank" style="color:#a5b4fc;">cloud.oracle.com</a></li>
+      <li><strong>"Free Tier"</strong> select karo → <strong>"Start for free"</strong></li>
+      <li>Apna email, country (India), aur phone number daalo</li>
+      <li><strong>Credit card dena padega</strong> — verification ke liye (kuch charge nahi hoga, bas check karega)</li>
+      <li>Kuch minute mein account ready ho jayega</li>
+    </ol>
+    <div class="warning">⚠️ <strong>Note:</strong> Credit card verification zaroori hai lekin <strong>₹0 charge hoga</strong>. Oracle aisa karta hai ki tum real ho.</div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">🖥️ Step 11</div>
+    <h2>VM Instance Create Karo (Free Server)</h2>
+    <ol>
+      <li>Dashboard mein <strong>☰ Menu → Compute → Instances → Create Instance</strong></li>
+      <li>Instance naam do: <strong>"discord-bot"</strong></li>
+      <li><strong>Image & Shape</strong> mein <strong>"Edit"</strong> click karo</li>
+      <li>Image: <strong>Canonical Ubuntu</strong> select karo</li>
+      <li>Shape: <strong>Ampere A1.Flex</strong> select karo</li>
+      <li><strong>OCPUS: 4</strong> aur <strong>Memory: 24GB</strong> set karo</li>
+      <li>SSH keys generate karo (download karlo)</li>
+      <li><strong>"Create"</strong> button pe click karo</li>
+      <li>2-3 minute mein instance ready ho jayega</li>
+      <li>Public IP address <strong>copy karo</strong> (yahin dikhega)</li>
+    </ol>
+    <div class="tip">💡 <strong>Ampere A1.Flex</strong> select karna bhoolna mat! Ye <strong>Always Free</strong> eligible shape hai.</div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">🔗 Step 12</div>
+    <h2>SSH Se Connect Karo (Putty ya Terminal)</h2>
+    <p style="color:var(--text2);margin-bottom:10px;">Windows pe <strong>Putty</strong> use karo ya <strong>PowerShell</strong>:</p>
+    <div class="code">
+ssh -i your-key.pem ubuntu@&lt;public-ip&gt;
+    </div>
+    <p style="color:var(--text2);margin:10px 0;">Pahli baar connect hote ho to ye puchhega — <strong>"yes"</strong> type karo.</p>
+  </div>
+
+  <div class="step">
+    <div class="step-num">📦 Step 13</div>
+    <h2>Node.js + PM2 Install Karo</h2>
+    <p style="color:var(--text2);margin-bottom:10px;">SSH mein connected ho ab — ye commands chalao:</p>
+    <div class="code">
+<span class="cmd">sudo apt update && sudo apt upgrade -y</span><br>
+<span class="cmd">curl -fsSL https://deb.nodesource.com/setup_current.x | sudo -E bash -</span><br>
+<span class="cmd">sudo apt install -y nodejs</span><br>
+<span class="cmd">sudo npm install pm2 -g</span>
+    </div>
+    <div class="success">✅ <strong>Node.js aur PM2 install ho gaye.</strong></div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">📤 Step 14</div>
+    <h2>Bot Upload Karo</h2>
+    <p style="color:var(--text2);margin-bottom:10px;">Apne PC se server mein bot files bhejni hain. <strong>WinSCP</strong> use karo ya ye command:</p>
+    <div class="code">
+<span class="comment"># Apne PC mein terminal mein:</span><br>
+scp -i your-key.pem -r discord-bot ubuntu@&lt;public-ip&gt;:~/<br><br>
+<span class="comment"># Phir SSH mein jaake:</span><br>
+<span class="cmd">cd discord-bot</span><br>
+<span class="cmd">npm install</span><br>
+<br>
+<span class="comment"># .env file banao aur saari values daalo:</span><br>
+<span class="cmd">nano .env</span>
+    </div>
+    <div class="tip">💡 <strong>nano .env</strong> likho → saari values paste karo → <strong>Ctrl+X</strong> → <strong>Y</strong> → <strong>Enter</strong></div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">♾️ Step 15</div>
+    <h2>Bot 24/7 Start Karo (PM2)</h2>
+    <p style="color:var(--text2);margin-bottom:10px;">Ye command bot ko hamesha chalayega — server restart hua to bhi apne aap start hoga!</p>
+    <div class="code">
+<span class="cmd">pm2 start index.js --name "discord-bot"</span><br>
+<span class="cmd">pm2 save</span><br>
+<span class="cmd">pm2 startup</span>
+    </div>
+    <p style="color:var(--text2);margin:10px 0;"><strong>pm2 startup</strong> ke baad ek command dikhega — use copy karo aur run karo.</p>
+    <div class="success">🎉 <strong>AB BOT 24/7 ONLINE HAI! 🚀🔥</strong></div>
+    <div class="tip">💡 <strong>FUTURE MEIN:</strong> Bot update karna ho to — apne PC mein code change karo → <code>scp</code> se upload karo → <code>pm2 restart discord-bot</code></div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- BOT FEATURES -->
+  <!-- ============================================================ -->
+  <div class="divider">━━ Part 8 ━━ BOT FEATURES OVERVIEW ━━</div>
+
+  <div class="step">
+    <div class="step-num">🤖 Bot Features</div>
+    <h2>Saare Commands Jo Kaam Karte Hain</h2>
+    <table>
+      <tr><th>Command</th><th>Kaun Use Kar Sakta Hai</th><th>Kaam</th></tr>
+      <tr><td>/play 🎵</td><td>Sab log</td><td>Gaana bajao</td></tr>
+      <tr><td>/skip ⏭️</td><td>Sab log</td><td>Song skip karo</td></tr>
+      <tr><td>/stop ⏹️</td><td>Sab log</td><td>Music band karo</td></tr>
+      <tr><td>/queue 📋</td><td>Sab log</td><td>Queue dikhao</td></tr>
+      <tr><td>/rank ⬆️</td><td>Sab log</td><td>Apna level check</td></tr>
+      <tr><td>/leaderboard 🏆</td><td>Sab log</td><td>Top members</td></tr>
+      <tr><td>/help 📚</td><td>Sab log</td><td>Commands list</td></tr>
+      <tr><td>/password 🔑</td><td>Sab log</td><td>Bot authorize karo</td></tr>
+      <tr><td>/kick 🔨</td><td>@ORV role</td><td>Member kick</td></tr>
+      <tr><td>/ban 🔨</td><td>@ORV role</td><td>Member ban</td></tr>
+      <tr><td>/mute 🔇</td><td>@ORV role</td><td>Member mute</td></tr>
+      <tr><td>/warn ⚠️</td><td>@ORV role</td><td>Warn karo</td></tr>
+      <tr><td>/clear 🧹</td><td>@ORV role</td><td>Messages delete</td></tr>
+      <tr><td>/lock 🔒</td><td>@ORV role</td><td>Channel lock/unlock</td></tr>
+      <tr><td>/setup_server 🚀</td><td>@ORV role</td><td>Server structure create</td></tr>
+      <tr><td>/set_welcome 👋</td><td>@ORV role</td><td>Welcome set karo</td></tr>
+      <tr><td>/set_autorole 🎭</td><td>@ORV role</td><td>Auto-role set</td></tr>
+      <tr><td>/set_announcements 📢</td><td>@ORV role</td><td>YT alerts set</td></tr>
+      <tr><td>/set_level_reward 🎁</td><td>@ORV role</td><td>Level rewards</td></tr>
+    </table>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- AUTO FEATURES -->
+  <!-- ============================================================ -->
+  <div class="step">
+    <div class="step-num">⚡ Auto Features</div>
+    <h2>Ye Sab Auto Hote Hain (Koi Command Nahi)</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h4>👋 Welcome Message</h4>
+        <p>Naya member aaye → auto welcome embed + GIF</p>
+      </div>
+      <div class="card">
+        <h4>🎭 Auto-Role</h4>
+        <p>Naya member aaye → apne aap role mil jayega</p>
+      </div>
+      <div class="card">
+        <h4>📺 YouTube Alerts</h4>
+        <p>Naya video aaye → Discord mein auto post</p>
+      </div>
+      <div class="card">
+        <h4>⬆️ Leveling System</h4>
+        <p>Har message pe XP → level up → role reward</p>
+      </div>
+      <div class="card">
+        <h4>🔗 Anti-Link</h4>
+        <p>discord.gg links → auto-delete + warn</p>
+      </div>
+      <div class="card">
+        <h4>🔒 Password Protect</h4>
+        <p>Koi aur server mein bot add kare to password maange</p>
+      </div>
+      <div class="card">
+        <h4>🚫 Spam Protection</h4>
+        <p>Unauthorized server → bot auto-leave + owner ko DM</p>
+      </div>
+      <div class="card">
+        <h4>🛡️ Security Logs</h4>
+        <p>Bot restart, add, remove — owner ko DM jayega</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- FOOTER -->
+  <!-- ============================================================ -->
+  <div class="footer">
+    <p>Made with ❤️ by <span class="grad">Codebuff AI</span> &nbsp;·&nbsp; 🚀 Elite Gaming Server Bot</p>
+    <p style="font-size:0.8em;margin-top:4px;">19+ Slash Commands · 8 Auto Features · 6 Categories · 32 Channels · Password Protected · ORV Role System</p>
+  </div>
+
+</div>
+
+</body>
+</html>

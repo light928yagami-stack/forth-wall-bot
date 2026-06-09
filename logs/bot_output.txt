@@ -1,0 +1,14 @@
+✅ Loaded 39 commands
+✅ Registered global slash commands (all servers)
+✅ Also registered guild commands for main server (instant refresh)
+🎵 Music player loaded — YouTube via yt-dlp, Spotify/SoundCloud/Apple Music via extractors
+📺 Watching YouTube channel UCqd910Mq_lzlSzsINB1r1Pw — checking every 30 sec
+📺 Notifications will go to 🔔┃new-video channel
+📺 Found latest video: The Most Insane Motorcycle Race in GTA 5! — will notify on next upload
+✅ Bot is online! Logged in as THE FOURTH WALL#5279
+🔒 Security ACTIVE — Only authorized server: UnOfficialANSH (1510388550175035612)
+👑 Owner ID configured: 1213360198706790474
+⚠️  YouTube API not configured - set YOUTUBE_API_KEY in .env
+✅ Commands registered for: QUADRAA!
+✅ Commands registered for: UnOfficialANSH
+✅ Registered commands for 2 guilds

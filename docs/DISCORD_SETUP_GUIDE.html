@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Discord Bot Setup Guide</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      color: #e0e0e0;
+      padding: 20px;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .header {
+      text-align: center;
+      padding: 40px 20px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 20px;
+      margin-bottom: 30px;
+      box-shadow: 0 10px 40px rgba(102,126,234,0.3);
+    }
+    .header h1 { font-size: 2.5em; margin-bottom: 10px; }
+    .header p { opacity: 0.9; font-size: 1.1em; }
+    .step {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      padding: 30px;
+      margin-bottom: 25px;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(10px);
+    }
+    .step:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+      border-color: rgba(102,126,234,0.5);
+    }
+    .step-number {
+      display: inline-block;
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      border-radius: 50%;
+      text-align: center;
+      line-height: 40px;
+      font-weight: bold;
+      font-size: 1.2em;
+      margin-bottom: 15px;
+    }
+    .step h2 {
+      display: inline;
+      margin-left: 12px;
+      vertical-align: middle;
+    }
+    .step-content { margin-top: 20px; padding-left: 52px; }
+    .step-content ol, .step-content ul { margin-left: 20px; line-height: 2; }
+    .step-content li { margin-bottom: 8px; }
+    .highlight {
+      background: linear-gradient(135deg, #667eea22, #764ba222);
+      border: 1px solid #667eea44;
+      border-radius: 10px;
+      padding: 15px 20px;
+      margin: 15px 0;
+    }
+    .code {
+      background: #1a1a2e;
+      border: 1px solid #333;
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-family: 'Courier New', monospace;
+      margin: 10px 0;
+      overflow-x: auto;
+    }
+    .warning {
+      background: #ff6b3522;
+      border: 1px solid #ff6b3544;
+      border-radius: 10px;
+      padding: 15px 20px;
+      margin: 15px 0;
+    }
+    .success {
+      background: #2ecc7122;
+      border: 1px solid #2ecc7144;
+      border-radius: 10px;
+      padding: 15px 20px;
+      margin: 15px 0;
+    }
+    .btn {
+      display: inline-block;
+      padding: 12px 30px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: bold;
+      margin: 10px 0;
+      transition: all 0.3s ease;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 5px 20px rgba(102,126,234,0.4); }
+    .tag {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 0.8em;
+      font-weight: bold;
+    }
+    .tag-required { background: #e74c3c; color: white; }
+    .tag-optional { background: #f39c12; color: white; }
+    .commands-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 15px;
+      margin: 15px 0;
+    }
+    .command-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px;
+      padding: 15px;
+    }
+    .command-card .cmd { color: #667eea; font-weight: bold; }
+    .emoji-large { font-size: 2em; }
+    .footer {
+      text-align: center;
+      padding: 30px;
+      opacity: 0.7;
+    }
+    @media (max-width: 600px) {
+      .header h1 { font-size: 1.8em; }
+      .step-content { padding-left: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>🤖 Discord Bot Setup Guide</h1>
+      <p>Step-by-step guide to setup your All-in-One Discord Bot 🚀</p>
+      <p style="margin-top: 10px; font-size: 0.9em;">⏱️ Total Time: 5-10 minutes | 💰 Cost: Free</p>
+    </div>
+
+    <!-- Step 0: Prerequisites -->
+    <div class="step">
+      <span class="step-number">📋</span>
+      <h2>Pehle Ye Check Karo</h2>
+      <div class="step-content">
+        <div class="success">
+          ✅ <strong>Sab kuch install hai:</strong> Node.js, npm, aur sab packages
+        </div>
+        <ul>
+          <li>Node.js install hai ya nahi? Check karo: <span class="code" style="display:inline;padding:4px 10px;">node --version</span></li>
+          <li>npm install hai? <span class="code" style="display:inline;padding:4px 10px;">npm --version</span></li>
+          <li>Aapke paas <strong>Discord account</strong> hai? (hoga hi)</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Step 1 -->
+    <div class="step">
+      <span class="step-number">1</span>
+      <h2>Discord Developer Portal Mein Jao</h2>
+      <div class="step-content">
+        <p>Sabse pehle Discord Developer Portal kholo:</p>
+        <a href="https://discord.com/developers/applications" target="_blank" class="btn">🔗 Discord Developer Portal Kholo</a>
+        <ol>
+          <li>Upar diye <strong>button</strong> pe click karo → Portal khulega</li>
+          <li>Apne <strong>Discord account</strong> se login karo (agar pehle se nahi kiya)</li>
+          <li>Aapko ek screen dikhegi jahan <strong>"Applications"</strong> likha hoga</li>
+          <li>👉 <strong>"New Application"</strong> button pe click karo (upar right side)</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="step">
+      <span class="step-number">2</span>
+      <h2>Naya Application Banao</h2>
+      <div class="step-content">
+        <ol>
+          <li><strong>App Name</strong> daalo — jaise <code>Mera Server Bot</code></li>
+          <li><strong>"Create"</strong> button pe click karo</li>
+          <li>Ab aap <strong>General Information</strong> page pe honge</li>
+        </ol>
+        <div class="highlight">
+          💡 <strong>Tip:</strong> Naam baad mein bhi change kar sakte ho
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="step">
+      <span class="step-number">3</span>
+      <h2>Bot Token Lo ⭐</h2>
+      <div class="step-content">
+        <p>Yeh sabse important step hai!</p>
+        <ol>
+          <li>Left sidebar mein <strong>"Bot"</strong> tab pe click karo</li>
+          <li><strong>"Add Bot"</strong> → <strong>"Yes, do it!"</strong> pe click karo</li>
+          <li><strong>"Reset Token"</strong> button pe click karo</li>
+          <li>Jo <strong>token</strong> dikhe, use <strong>copy</strong> karo</li>
+        </ol>
+        <div class="warning">
+          ⚠️ <strong>Warning:</strong> Ye token aapka password hai! <strong>Kisi ko mat dena!</strong> Agar kisi aur ke paas ye token hua, to wo aapke bot ko control kar sakta hai.
+        </div>
+        <div class="code" style="margin-top:15px;">
+# .env file mein ye daalna hai:
+DISCORD_TOKEN=<span style="color:#e74c3c;">paste_your_token_here</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 4 -->
+    <div class="step">
+      <span class="step-number">4</span>
+      <h2>Gateway Intents ON Karo</h2>
+      <div class="step-content">
+        <p>Bot tab mein hi, <strong>neeche scroll karo</strong> "Privileged Gateway Intents" tak:</p>
+        <div class="highlight">
+          ✅ <strong>PRESENCE INTENT</strong> — ON karo<br>
+          ✅ <strong>SERVER MEMBERS INTENT</strong> — ON karo<br>
+          ✅ <strong>MESSAGE CONTENT INTENT</strong> — ON karo
+        </div>
+        <p>Teeno ON karna <strong>zaroori</strong> hai! Nahi to bot sahi se kaam nahi karega.</p>
+      </div>
+    </div>
+
+    <!-- Step 5 -->
+    <div class="step">
+      <span class="step-number">5</span>
+      <h2>Client ID Copy Karo</h2>
+      <div class="step-content">
+        <ol>
+          <li>Left sidebar mein <strong>"OAuth2" → "General"</strong> pe jao</li>
+          <li><strong>"Client ID"</strong> dikhega — use copy karo</li>
+          <li>.env file mein <strong>CLIENT_ID</strong> mein daalo</li>
+        </ol>
+        <div class="code">
+# .env file mein:
+CLIENT_ID=<span style="color:#3498db;">paste_client_id_here</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 6 -->
+    <div class="step">
+      <span class="step-number">6</span>
+      <h2>Server ID Lo</h2>
+      <div class="step-content">
+        <ol>
+          <li>Discord app mein jao</li>
+          <li><strong>Settings (⚙️) → Advanced → Developer Mode</strong> ON karo</li>
+          <li>Apne server name pe <strong>right-click</strong> karo</li>
+          <li><strong>"Copy Server ID"</strong> click karo</li>
+          <li>.env file mein <strong>GUILD_ID</strong> mein daalo</li>
+        </ol>
+        <div class="code">
+# .env file mein:
+GUILD_ID=<span style="color:#2ecc71;">paste_server_id_here</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 7 -->
+    <div class="step">
+      <span class="step-number">7</span>
+      <h2>Bot Ko Server Mein Invite Karo 🔗</h2>
+      <div class="step-content">
+        <ol>
+          <li>Discord Developer Portal mein <strong>"OAuth2" → "URL Generator"</strong> mein jao</li>
+          <li><strong>Scopes</strong> mein ye select karo:
+            <ul>
+              <li>✅ <code>bot</code></li>
+              <li>✅ <code>applications.commands</code></li>
+            </ul>
+          </li>
+          <li><strong>Bot Permissions</strong> mein <strong>"Administrator"</strong> select karo</li>
+          <li>Neeche jo <strong>URL</strong> generate hua, use copy karo</li>
+          <li>Us URL ko <strong>browser mein kholo</strong></li>
+          <li>Apna <strong>server select karo</strong></li>
+          <li><strong>"Authorize"</strong> pe click karo</li>
+        </ol>
+        <div class="success">
+          ✅ <strong>Bot server mein aa gaya! 🎉</strong> Ab aap Discord mein bot ko online dekhoge
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 8 -->
+    <div class="step">
+      <span class="step-number">8</span>
+      <h2>.env File Bharo ✏️</h2>
+      <div class="step-content">
+        <p>Project folder mein <code>.env.example</code> ko <code>.env</code> rename karo, phir ye sab daalo:</p>
+        <div class="code">
+DISCORD_TOKEN=abc123...           # Step 3 se
+CLIENT_ID=123456789              # Step 5 se
+GUILD_ID=987654321               # Step 6 se
+YOUTUBE_API_KEY=AIzaSy...        # Optional - baad mein dalna
+YOUTUBE_CHANNEL_ID=UC...         # Optional - baad mein dalna
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 9 -->
+    <div class="step">
+      <span class="step-number">9</span>
+      <h2>YouTube API Key (Optional) 📺</h2>
+      <div class="step-content">
+        <p>Ye tab karo jab bot chal raha ho. Abhi skip kar sakte ho.</p>
+        <ol>
+          <li><strong>Google Cloud Console</strong> kholo: <a href="https://console.cloud.google.com/apis/credentials" target="_blank">console.cloud.google.com</a></li>
+          <li><strong>"Create Credentials" → "API Key"</strong> click karo</li>
+          <li>API key copy karo → .env mein daalo</li>
+          <li><strong>"Enable APIs and Services"</strong> mein <strong>"YouTube Data API v3"</strong> search karo → Enable karo</li>
+          <li>Apne YouTube channel ki <strong>Channel ID</strong> bhi daalo</li>
+        </ol>
+        <div class="highlight">
+          💡 <strong>Free hai:</strong> YouTube API 10,000 requests/day free deta hai — bot ke liye kaafi hai
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 10 -->
+    <div class="step">
+      <span class="step-number">🚀</span>
+      <h2>Bot Start Karo!</h2>
+      <div class="step-content">
+        <p>Terminal mein ye likho:</p>
+        <div class="code">
+cd discord-bot
+npm start
+        </div>
+        <p>Output kuch aisa dikhega:</p>
+        <div class="code">
+> discord-bot@1.0.0 start
+> node index.js
+
+🎵 Music player loaded
+✅ Loaded 18 commands
+✅ Registered guild slash commands
+✅ Bot is online! Logged in as My Bot#1234
+        </div>
+        <div class="success">
+          🎉 <strong>Bot Online Hai! Ab Discord mein jao aur /help likh kar dekho!</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- All Commands -->
+    <div class="step">
+      <span class="step-number">📋</span>
+      <h2>Saare Commands</h2>
+      <div class="step-content">
+        <div class="commands-grid">
+          <div class="command-card">
+            <span class="emoji-large">🎵</span>
+            <h3 style="margin:8px 0;">Music</h3>
+            <div><span class="cmd">/play</span> — Gaana bajao</div>
+            <div><span class="cmd">/skip</span> — Skip karo</div>
+            <div><span class="cmd">/stop</span> — Band karo</div>
+            <div><span class="cmd">/queue</span> — Queue dikhao</div>
+            <div><span class="cmd">/nowplaying</span> — Current song</div>
+          </div>
+          <div class="command-card">
+            <span class="emoji-large">⬆️</span>
+            <h3 style="margin:8px 0;">Leveling</h3>
+            <div><span class="cmd">/rank</span> — Level check</div>
+            <div><span class="cmd">/leaderboard</span> — Top rankings</div>
+            <div><span class="cmd">/set_level_reward</span> — Level reward</div>
+            <div><span class="cmd">/level_rewards</span> — Rewards list</div>
+          </div>
+          <div class="command-card">
+            <span class="emoji-large">🛡️</span>
+            <h3 style="margin:8px 0;">Moderation</h3>
+            <div><span class="cmd">/kick</span> — Kick karo</div>
+            <div><span class="cmd">/ban</span> — Permanent ban</div>
+            <div><span class="cmd">/mute</span> — Timeout karo</div>
+            <div><span class="cmd">/warn</span> — Warn karo</div>
+            <div><span class="cmd">/clear</span> — Messages delete</div>
+            <div><span class="cmd">/lock</span> — Channel lock/unlock</div>
+          </div>
+          <div class="command-card">
+            <span class="emoji-large">⚙️</span>
+            <h3 style="margin:8px 0;">Setup</h3>
+            <div><span class="cmd">/set_welcome</span> — Welcome set</div>
+            <div><span class="cmd">/set_autorole</span> — Auto-role</div>
+            <div><span class="cmd">/set_announcements</span> — YouTube notifs</div>
+            <div><span class="cmd">/set_levelup_channel</span> — Level notifs</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Help Section -->
+    <div class="step">
+      <span class="step-number">❓</span>
+      <h2>Koi Problem?</h2>
+      <div class="step-content">
+        <div class="highlight">
+          <strong>❌ Bot offline hai?</strong><br>
+          → Token sahi hai? .env file check karo<br>
+          → Terminal mein error aa raha hai? Error copy karke mujhe batao
+        </div>
+        <div class="highlight">
+          <strong>❌ Commands kaam nahi kar rahi?</strong><br>
+          → Bot ko <strong>Administrator</strong> permission di hai?<br>
+          → Gateway Intents ON kiye the? Step 4 check karo
+        </div>
+        <div class="highlight">
+          <strong>❌ Music nahi baj rahi?</strong><br>
+          → Bot voice channel mein hai?<br>
+          → FFmpeg install hai? npm install karte waqt install ho jana chahiye
+        </div>
+        <div style="text-align:center; margin-top:20px;">
+          🆘 Koi bhi problem ho, mujhe batao — main help kar dunga!
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <p>Made with ❤️ by Codebuff | All-in-One Discord Bot | Free Forever</p>
+    </div>
+  </div>
+</body>
+</html>

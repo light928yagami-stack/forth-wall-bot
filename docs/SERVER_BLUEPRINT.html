@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎮 Elite Gaming Server — Blueprint</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg-primary: #0b0b1a;
+      --bg-secondary: #10102a;
+      --bg-card: #15153a;
+      --bg-card-hover: #1c1c48;
+      --bg-channel: rgba(255,255,255,0.03);
+      --bg-channel-hover: rgba(255,255,255,0.06);
+      --border: rgba(99, 102, 241, 0.12);
+      --border-hover: rgba(99, 102, 241, 0.3);
+      --accent-1: #6366f1;
+      --accent-2: #8b5cf6;
+      --accent-3: #d946ef;
+      --accent-4: #ec4899;
+      --accent-gradient: linear-gradient(135deg, #6366f1, #8b5cf6, #d946ef, #ec4899);
+      --text-primary: #f0f0f8;
+      --text-secondary: #a0a0c8;
+      --text-muted: #606088;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --error: #ef4444;
+      --info: #3b82f6;
+      --glow: 0 0 60px rgba(99, 102, 241, 0.08);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-xl: 28px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* ===== ANIMATED BACKGROUND ===== */
+    #particle-canvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .bg-glow {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 15% 30%, rgba(99, 102, 241, 0.06) 0%, transparent 50%),
+        radial-gradient(ellipse at 85% 20%, rgba(236, 72, 153, 0.05) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 80%, rgba(139, 92, 246, 0.04) 0%, transparent 50%);
+    }
+
+    /* ===== CONTAINER ===== */
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 20px 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ===== HERO SECTION ===== */
+    .hero {
+      position: relative;
+      text-align: center;
+      padding: 70px 30px 60px;
+      margin-bottom: 50px;
+      border-radius: var(--radius-xl);
+      background: linear-gradient(160deg,
+        rgba(99, 102, 241, 0.08) 0%,
+        rgba(139, 92, 246, 0.05) 30%,
+        rgba(15, 15, 50, 0.95) 60%,
+        rgba(236, 72, 153, 0.04) 100%
+      );
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 30% 50%, rgba(99, 102, 241, 0.12) 0%, transparent 60%),
+        radial-gradient(circle at 70% 50%, rgba(236, 72, 153, 0.08) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: conic-gradient(from 0deg at 50% 50%,
+        transparent 0deg,
+        rgba(99, 102, 241, 0.04) 60deg,
+        transparent 120deg,
+        rgba(236, 72, 153, 0.03) 180deg,
+        transparent 240deg,
+        rgba(99, 102, 241, 0.04) 300deg,
+        transparent 360deg
+      );
+      animation: heroRotate 30s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes heroRotate {
+      to { transform: rotate(360deg); }
+    }
+
+    .hero > * { position: relative; z-index: 1; }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 22px;
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.15), rgba(236, 72, 153, 0.1));
+      border: 1px solid rgba(99, 102, 241, 0.2);
+      border-radius: 100px;
+      font-size: 0.8em;
+      font-weight: 600;
+      color: #a5b4fc;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+
+    .hero-badge .dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+      animation: pulseDot 2s ease-in-out infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.3); }
+    }
+
+    .hero h1 {
+      font-size: clamp(2em, 5vw, 4em);
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -1.5px;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 .gradient-text {
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero h1 .lightning {
+      display: inline-block;
+      animation: lightningBounce 2s ease-in-out infinite;
+    }
+
+    @keyframes lightningBounce {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      25% { transform: scale(1.1) rotate(-5deg); }
+      75% { transform: scale(1.05) rotate(3deg); }
+    }
+
+    .hero p {
+      color: var(--text-secondary);
+      font-size: 1.1em;
+      max-width: 600px;
+      margin: 0 auto 30px;
+      line-height: 1.7;
+    }
+
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 50px;
+      flex-wrap: wrap;
+    }
+
+    .hero-stat {
+      text-align: center;
+      position: relative;
+    }
+
+    .hero-stat:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      right: -25px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, transparent, var(--border-hover), transparent);
+    }
+
+    .hero-stat .number {
+      font-size: 2em;
+      font-weight: 800;
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      display: block;
+    }
+
+    .hero-stat .label {
+      font-size: 0.78em;
+      color: var(--text-muted);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-top: 2px;
+    }
+
+    /* ===== LEGEND ===== */
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 40px;
+      padding: 18px 24px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      backdrop-filter: blur(10px);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78em;
+      color: var(--text-secondary);
+      padding: 6px 14px;
+      border-radius: var(--radius-sm);
+      background: rgba(255,255,255,0.02);
+      transition: background 0.2s;
+      cursor: default;
+    }
+    .legend-item:hover { background: rgba(255,255,255,0.05); }
+
+    .legend-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .dot-green { background: var(--success); box-shadow: 0 0 8px rgba(34,197,94,0.4); }
+    .dot-yellow { background: var(--warning); box-shadow: 0 0 8px rgba(245,158,11,0.4); }
+    .dot-red { background: var(--error); box-shadow: 0 0 8px rgba(239,68,68,0.4); }
+    .dot-purple { background: var(--accent-1); box-shadow: 0 0 8px rgba(99,102,241,0.4); }
+    .dot-cyan { background: var(--info); box-shadow: 0 0 8px rgba(59,130,246,0.4); }
+
+    /* ===== CATEGORY CARDS ===== */
+    .category-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+
+    .category-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      backdrop-filter: blur(12px);
+    }
+
+    .category-card:hover {
+      border-color: var(--border-hover);
+      box-shadow: var(--glow);
+    }
+
+    .category-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--accent-gradient);
+      background-size: 200% 100%;
+      animation: shimmer 4s ease-in-out infinite;
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+
+    .category-card:hover::before {
+      opacity: 1;
+    }
+
+    @keyframes shimmer {
+      0%, 100% { background-position: 0% 0%; }
+      50% { background-position: 100% 0%; }
+    }
+
+    /* --- Category Header --- */
+    .category-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 24px;
+      cursor: pointer;
+      user-select: none;
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.04), transparent);
+      border-bottom: 1px solid transparent;
+      transition: all 0.3s;
+    }
+
+    .category-card.expanded .category-header {
+      border-bottom-color: var(--border);
+    }
+
+    .category-header:hover {
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.07), rgba(139, 92, 246, 0.03));
+    }
+
+    .category-icon-wrap {
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4em;
+      flex-shrink: 0;
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.12), rgba(139, 92, 246, 0.08));
+      border: 1px solid rgba(99, 102, 241, 0.15);
+      transition: all 0.3s;
+    }
+
+    .category-card:hover .category-icon-wrap {
+      transform: scale(1.05);
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.18), rgba(139, 92, 246, 0.12));
+    }
+
+    .category-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .category-number {
+      font-size: 0.7em;
+      color: var(--accent-1);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 1px;
+      opacity: 0.7;
+    }
+
+    .category-info h2 {
+      font-size: 1.05em;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .category-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      border-radius: 8px;
+      font-size: 0.72em;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 0.3s;
+    }
+
+    .badge-public {
+      background: rgba(34,197,94,0.1);
+      color: var(--success);
+      border: 1px solid rgba(34,197,94,0.15);
+    }
+
+    .badge-readonly {
+      background: rgba(245,158,11,0.1);
+      color: var(--warning);
+      border: 1px solid rgba(245,158,11,0.15);
+    }
+
+    .badge-staff {
+      background: rgba(239,68,68,0.1);
+      color: var(--error);
+      border: 1px solid rgba(239,68,68,0.15);
+    }
+
+    .badge-voice {
+      background: rgba(99,102,241,0.1);
+      color: var(--accent-1);
+      border: 1px solid rgba(99,102,241,0.15);
+    }
+
+    .badge-usual {
+      background: rgba(59,130,246,0.1);
+      color: var(--info);
+      border: 1px solid rgba(59,130,246,0.15);
+    }
+
+    .toggle-icon {
+      font-size: 1.1em;
+      color: var(--text-muted);
+      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      flex-shrink: 0;
+      width: 24px;
+      text-align: center;
+    }
+
+    .category-card.expanded .toggle-icon {
+      transform: rotate(180deg);
+    }
+
+    /* --- Category Body --- */
+    .category-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1), padding 0.4s ease;
+      padding: 0 24px;
+    }
+
+    .category-card.expanded .category-body {
+      max-height: 2000px;
+      padding: 20px 24px 24px;
+    }
+
+    /* --- Channel Items --- */
+    .channel-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 8px;
+    }
+
+    .channel-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-channel);
+      border: 1px solid transparent;
+      transition: all 0.25s ease;
+      cursor: default;
+      position: relative;
+    }
+
+    .channel-item:hover {
+      background: var(--bg-channel-hover);
+      border-color: rgba(99, 102, 241, 0.1);
+    }
+
+    .channel-item .hash {
+      font-size: 1.1em;
+      color: var(--text-muted);
+      font-weight: 700;
+      width: 24px;
+      text-align: center;
+      flex-shrink: 0;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .channel-name {
+      font-size: 0.88em;
+      font-weight: 600;
+      color: var(--text-primary);
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .channel-tag {
+      font-size: 0.65em;
+      padding: 3px 10px;
+      border-radius: 5px;
+      font-weight: 600;
+      flex-shrink: 0;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+    }
+
+    .tag-text { background: rgba(99,102,241,0.08); color: #a5b4fc; border: 1px solid rgba(99,102,241,0.12); }
+    .tag-new { background: rgba(34,197,94,0.1); color: var(--success); border: 1px solid rgba(34,197,94,0.15); }
+    .tag-private { background: rgba(239,68,68,0.08); color: #fca5a5; border: 1px solid rgba(239,68,68,0.12); }
+    .tag-bot { background: rgba(59,130,246,0.08); color: #93c5fd; border: 1px solid rgba(59,130,246,0.12); }
+    .tag-events { background: rgba(245,158,11,0.08); color: #fcd34d; border: 1px solid rgba(245,158,11,0.12); }
+    .tag-game { background: rgba(139,92,246,0.08); color: #c4b5fd; border: 1px solid rgba(139,92,246,0.12); }
+
+    .channel-desc {
+      font-size: 0.75em;
+      color: var(--text-muted);
+      line-height: 1.4;
+      width: 100%;
+      margin-left: 36px;
+      margin-top: 2px;
+    }
+
+    .channel-item.recommended {
+      border-color: rgba(34, 197, 94, 0.12);
+      background: linear-gradient(135deg, rgba(34,197,94,0.04), rgba(99,102,241,0.02));
+    }
+
+    .channel-item.recommended::after {
+      content: '✨';
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      font-size: 0.7em;
+      opacity: 0.7;
+    }
+
+    /* --- Voice Channels --- */
+    .voice-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 10px;
+    }
+
+    .voice-item {
+      padding: 16px 12px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(160deg, rgba(99,102,241,0.05), rgba(139,92,246,0.03));
+      border: 1px solid rgba(99,102,241,0.1);
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    .voice-item:hover {
+      background: linear-gradient(160deg, rgba(99,102,241,0.1), rgba(139,92,246,0.06));
+      border-color: rgba(99,102,241,0.2);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(99,102,241,0.1);
+    }
+
+    .voice-item .v-icon { font-size: 1.6em; margin-bottom: 6px; display: block; }
+    .voice-item .v-name { font-size: 0.82em; font-weight: 700; }
+    .voice-item .v-limit {
+      font-size: 0.7em;
+      color: var(--text-muted);
+      margin-top: 6px;
+      padding: 3px 10px;
+      background: rgba(0,0,0,0.25);
+      border-radius: 5px;
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .voice-item.special { border-color: rgba(236,72,153,0.15); background: linear-gradient(160deg, rgba(236,72,153,0.05), rgba(99,102,241,0.03)); }
+    .voice-item.afk { border-color: rgba(245,158,11,0.15); background: linear-gradient(160deg, rgba(245,158,11,0.05), rgba(239,68,68,0.03)); }
+
+    /* --- Voice Note --- */
+    .voice-note {
+      margin-top: 14px;
+      padding: 12px 18px;
+      background: rgba(245,158,11,0.04);
+      border: 1px solid rgba(245,158,11,0.12);
+      border-radius: var(--radius-sm);
+      font-size: 0.8em;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+    .voice-note strong { color: var(--warning); }
+    .voice-note .highlight-link { color: var(--accent-1); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+
+    /* ===== DIVIDER ===== */
+    .section-divider {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin: 50px 0 30px;
+    }
+    .section-divider .line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border-hover), transparent);
+    }
+    .section-divider span {
+      color: var(--text-muted);
+      font-size: 0.78em;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      white-space: nowrap;
+    }
+
+    /* ===== BOT FEATURES ===== */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 10px;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(99,102,241,0.08);
+      border-radius: var(--radius-sm);
+      transition: all 0.3s ease;
+    }
+
+    .feature-item:hover {
+      background: rgba(99,102,241,0.04);
+      border-color: rgba(99,102,241,0.15);
+      transform: translateY(-1px);
+    }
+
+    .feature-item .f-icon { font-size: 1.2em; }
+    .feature-item .f-text { font-size: 0.78em; color: var(--text-secondary); line-height: 1.4; }
+    .feature-item .f-text strong { color: var(--text-primary); display: block; }
+
+    /* ===== BUDGET PRIORITY ===== */
+    .budget-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
+    .budget-item {
+      padding: 20px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      transition: all 0.3s;
+    }
+
+    .budget-item:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-2px);
+    }
+
+    .budget-item .b-emoji { font-size: 1.6em; margin-bottom: 8px; display: block; }
+    .budget-item h4 { font-size: 0.92em; font-weight: 700; margin-bottom: 6px; }
+    .budget-item p { font-size: 0.78em; color: var(--text-secondary); line-height: 1.5; }
+    .budget-item .b-cost {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 3px 12px;
+      border-radius: 5px;
+      font-size: 0.75em;
+      font-weight: 700;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .budget-item.p0 { background: rgba(34,197,94,0.04); border-color: rgba(34,197,94,0.12); }
+    .budget-item.p1 { background: rgba(99,102,241,0.04); border-color: rgba(99,102,241,0.12); }
+    .budget-item.p2 { background: rgba(245,158,11,0.04); border-color: rgba(245,158,11,0.12); }
+    .budget-item.p3 { background: rgba(139,92,246,0.04); border-color: rgba(139,92,246,0.12); }
+
+    .cost-free { background: rgba(34,197,94,0.1); color: var(--success); }
+    .cost-low { background: rgba(99,102,241,0.1); color: #a5b4fc; }
+    .cost-mid { background: rgba(245,158,11,0.1); color: var(--warning); }
+    .cost-high { background: rgba(236,72,153,0.1); color: #f9a8d4; }
+
+    /* ===== TOAST ===== */
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: var(--bg-card);
+      border: 1px solid var(--border-hover);
+      border-radius: var(--radius-md);
+      padding: 14px 24px;
+      font-size: 0.85em;
+      color: var(--text-primary);
+      box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+      z-index: 100;
+      opacity: 0;
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      pointer-events: none;
+      backdrop-filter: blur(16px);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      text-align: center;
+      padding: 40px 20px;
+      border-top: 1px solid var(--border);
+      margin-top: 40px;
+    }
+    .footer p { color: var(--text-muted); font-size: 0.82em; line-height: 1.8; }
+    .footer .gradient-text {
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-weight: 700;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+      .hero-stats { gap: 30px; }
+      .hero-stat:not(:last-child)::after { display: none; }
+    }
+
+    @media (max-width: 768px) {
+      .container { padding: 16px; }
+      .hero { padding: 40px 20px 35px; }
+      .hero h1 { font-size: 1.8em; }
+      .hero-stats { gap: 20px; }
+      .category-header { padding: 14px 18px; gap: 12px; flex-wrap: wrap; }
+      .category-card.expanded .category-body { padding: 14px 18px 18px; }
+      .channel-list { grid-template-columns: 1fr; }
+      .voice-grid { grid-template-columns: repeat(2, 1fr); }
+      .legend { flex-direction: column; gap: 6px; }
+      .feature-grid { grid-template-columns: repeat(2, 1fr); }
+      .budget-grid { grid-template-columns: 1fr; }
+      .category-badge { font-size: 0.65em; padding: 4px 10px; }
+    }
+
+    @media (max-width: 480px) {
+      .hero h1 { font-size: 1.4em; }
+      .voice-grid { grid-template-columns: 1fr; }
+      .feature-grid { grid-template-columns: 1fr; }
+      .channel-item { flex-wrap: wrap; }
+    }
+
+    /* ===== ANIMATIONS ===== */
+    .category-card {
+      animation: fadeSlideUp 0.6s ease forwards;
+      opacity: 0;
+    }
+    .category-card:nth-child(1) { animation-delay: 0.05s; }
+    .category-card:nth-child(2) { animation-delay: 0.1s; }
+    .category-card:nth-child(3) { animation-delay: 0.15s; }
+    .category-card:nth-child(4) { animation-delay: 0.2s; }
+    .category-card:nth-child(5) { animation-delay: 0.25s; }
+    .category-card:nth-child(6) { animation-delay: 0.3s; }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(34,197,94,0.15); }
+      50% { box-shadow: 0 0 0 6px rgba(34,197,94,0.03); }
+    }
+    .channel-item.recommended {
+      animation: pulseGlow 3s ease-in-out infinite;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg-primary); }
+    ::-webkit-scrollbar-thumb { background: var(--text-muted); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--text-secondary); }
+  </style>
+</head>
+<body>
+
+  <canvas id="particle-canvas"></canvas>
+  <div class="bg-glow"></div>
+
+  <div class="container">
+
+    <!-- ===== HERO ===== -->
+    <header class="hero">
+      <div class="hero-badge">
+        <span class="dot"></span>
+        YouTube Gaming Server — Premium Blueprint v2.0
+      </div>
+      <h1>
+        🚀 THE ELITE<br>
+        <span class="gradient-text">GAMING SERVER</span><br>
+        BLUEPRINT <span class="lightning">⚡</span>
+      </h1>
+      <p>
+        A complete, battle-tested Discord server architecture built for a<br>
+        <strong>YouTube Gaming Community</strong> with a 50k budget in mind.
+      </p>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <span class="number" data-count="6">6</span>
+          <span class="label">Categories</span>
+        </div>
+        <div class="hero-stat">
+          <span class="number" data-count="32">32</span>
+          <span class="label">Channels</span>
+        </div>
+        <div class="hero-stat">
+          <span class="number" data-count="8">8</span>
+          <span class="label">Voice Channels</span>
+        </div>
+        <div class="hero-stat">
+          <span class="number" data-count="16">16+</span>
+          <span class="label">Bot Features</span>
+        </div>
+        <div class="hero-stat">
+          <span class="number" data-count="50">50k</span>
+          <span class="label">Budget Ready</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===== LEGEND ===== -->
+    <div class="legend">
+      <span class="legend-item"><span class="legend-dot dot-green"></span> Everyone: View + Send</span>
+      <span class="legend-item"><span class="legend-dot dot-yellow"></span> Everyone: View Only (Read-Only)</span>
+      <span class="legend-item"><span class="legend-dot dot-red"></span> 🔒 Staff Only (Private)</span>
+      <span class="legend-item"><span class="legend-dot dot-purple"></span> 🔊 Voice Channel (w/ Limit)</span>
+      <span class="legend-item"><span class="legend-dot dot-cyan"></span> 👤 Everyone Can Chat</span>
+      <span class="legend-item" style="border-color: rgba(34,197,94,0.2); background: rgba(34,197,94,0.04);">
+        <span style="font-size:0.9em;">✨</span> Recommended Addition
+      </span>
+    </div>
+
+    <!-- ===== CATEGORIES ===== -->
+    <div class="category-grid">
+
+      <!-- CAT 1: INFORMATION -->
+      <div class="category-card expanded">
+        <div class="category-header" onclick="toggle(this)">
+          <div class="category-icon-wrap">📜</div>
+          <div class="category-info">
+            <div class="category-number">Category 01</div>
+            <h2>ℹ️ Information</h2>
+          </div>
+          <span class="category-badge badge-public">👁️ Everyone View · ✏️ Staff Only</span>
+          <span class="toggle-icon">▼</span>
+        </div>
+        <div class="category-body" style="max-height:2000px;padding:20px 24px 24px;">
+          <div class="channel-list">
+            <div class="channel-item">
+              <span class="hash">#</span>
+              <span class="channel-name">📜┃rules</span>
+              <span class="channel-tag tag-text">read-only</span>
+            </div>
+            <div class="channel-item">
+              <span class="hash">#</span>
+              <span class="channel-name">📢┃announcements</span>
+              <span class="channel-tag tag-text">read-only</span>
+            </div>
+            <div class="channel-item">
+              <span class="hash">#</span>
+              <span class="channel-name">🎭┃self-roles</span>
+              <span class="channel-tag tag-text">read-only</span>
+            </div>
+            <div class="channel-item">
+              <span class="hash">#</span>
+              <span class="channel-name">🔗┃links</span>
+              <span class="channel-tag tag-text">read-only</span>
+            </div>
+            <div class="channel-item">
+              <span class="hash">#</span>
+              <span class="channel-name">✅┃verify</span>
+              <span class="channel-tag tag-text">read-only</span>
+            </div>
+            <div class="channel-item recommended">
+              <div style="display:flex;align-items:center;gap:12px;width:100%;">
+                <span class="hash">#</span>
+                <span class="channel-name">📌┃server-info</span>
+                <span class="channel-tag tag-new">✨ new</span>
+              </div>
+              <div class="channel-desc">Server stats, commands guide &amp; bot features list</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CAT 2: COMMUNITY -->
+      <div class="category-card expanded">
+        <div class="category-header" onclick="toggle(this)">
+          <div class="category-icon-wrap">💬</div>
+          <div class="category-info">
+            <div class="category-number">Category 02</div>
+            <h2>💬 Community</h2>
+          </div>
+          <span class="category-badge badge-usual">👁️✏️ Everyone</span>
+          <span class="toggle-icon">▼</span>
+        </div>
+        <div class="category-body" style="max-height:2000px;padding:20px 24px 24px;">
+          <div class="channel-list">
+            <div class="channel-item">
+              <span class="hash">#</span>
+              <span class="channel-name">💬┃general-chat</span>
+            </div>
+            <div class="channel-item">
+              <span class="hash">#</span>
+              <span class="channel-name">🖼️┃media-gallery</span>
+            </div>
+            <div class="channel-item">
+              <span class="hash">#</span>
+              <span class="channel-name">🤖┃bot-commands</span>
+              <span class="channel-tag tag-bot">bot</span>
+            </div>
+            <div class="channel-item">
+              <span class="hash">#</span>
+              <span class="channel-name">🌈┃off-topic</span>
+            </div>
+            <div class="channel-item">
+              <span class="hash">#</span>
+              <span class="channel-name">🎁┃giveaways</span>
+              <span class="channel-tag tag-events">events</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CAT 3: YOUTUBE HUB -->
+      <div class="category-card expanded">
+        <div class="category-header" onclick="toggle(this)">
+          <div class="category-icon-wrap">🎥</div>
+          <div class="category-info">
+            <div class="category-number">Category 03 — ⭐ MAIN USP</div>
+            <h2>🎥 YouTube Hub</h2>
+          </div>
+          <span class="category-badge badge-readonly">🔇 Read-Only / Open</span>
+          <span class="toggle-icon">▼</span>
+        </div>
+        <div class="category-body" style="max-height:2000px;padding:20px 24px 24px;">
+          <div class="channel-list">
+            <div class="channel-item">
+              <span class="hash">#</span>
+              <span class="channel-name">🔔┃new-video</span>
+              <span class="channel-tag tag-text">read-only</span>
+            </div>
+            <div class="channel-item">
+              <span class="hash">#</span>
+              <span class="channel-name">🎥┃sneak-peeks</span>
+              <span class="channel-tag tag-text">read-only</span>
+            </div>
+            <div class="channel-item">
+              <span class="hash">#</span>
+              <span class="channel-name">💡┃suggestions</span>
+              <span class="channel-tag tag-text">open</span>
+            </div>
+            <div class="channel-item">
+              <span class="hash">#</span>
+              <span class="channel-name">🎬┃fan-clips</span>
+              <span class="channel-tag tag-text">open</span>
+            </div>
+            <div class="channel-item recommended">
+              <div style="display:flex;align-items:center;gap:12px;width:100%;">
+                <span class="hash">#</span>
+                <span class="channel-name">🏆┃milestones</span>
+                <span class="channel-tag tag-new">✨ new</span>
+              </div>
+              <div class="channel-desc">Celebrate sub milestones &amp; YouTube achievements!</div>
+            </div>
+            <div class="channel-item recommended">
+              <div style="display:flex;align-items:center;gap:12px;width:100%;">
+                <span class="hash">#</span>
+                <span class="channel-name">📅┃upload-schedule</span>
+                <span class="channel-tag tag-new">✨ new</span>
+              </div>
+              <div class="channel-desc">Weekly upload schedule — posted by admin</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CAT 4: GAMING ZONE -->
+      <div class="category-card expanded">
+        <div class="category-header" onclick="toggle(this)">
+          <div class="category-icon-wrap">🎮</div>
+          <div class="category-info">
+            <div class="category-number">Category 04</div>
+            <h2>🎮 Gaming Zone</h2>
+          </div>
+          <span class="category-badge badge-usual">👁️✏️ Everyone</span>
+          <span class="toggle-icon">▼</span>
+        </div>
+        <div class="category-body" style="max-height:2000px;padding:20px 24px 24px;">
+          <div class="channel-list">
+            <div class="channel-item">
+              <span class="hash">#</span>
+              <span class="channel-name">🔫┃bgmi-lounge</span>
+              <span class="channel-tag tag-game">BGMI</span>
+            </div>
+            <div class="channel-item">
+              <span class="hash">#</span>
+              <span class="channel-name">🛡️┃valorant-hub</span>
+              <span class="channel-tag tag-game">Valorant</span>
+            </div>
+            <div class="channel-item">
+              <span class="hash">#</span>
+              <span class="channel-name">⛏️┃minecraft-world</span>
+              <span class="channel-tag tag-game">Minecraft</span>
+            </div>
+            <div class="channel-item">
+              <span class="hash">#</span>
+              <span class="channel-name">🕹️┃other-games</span>
+              <span class="channel-tag tag-game">other</span>
+            </div>
+            <div class="channel-item recommended">
+              <div style="display:flex;align-items:center;gap:12px;width:100%;">
+                <span class="hash">#</span>
+                <span class="channel-name">🎮┃looking-to-play</span>
+                <span class="channel-tag tag-new">✨ new</span>
+              </div>
+              <div class="channel-desc">LFG — find teammates for any game!</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CAT 5: VOICE LOBBY -->
+      <div class="category-card expanded">
+        <div class="category-header" onclick="toggle(this)">
+          <div class="category-icon-wrap">🔊</div>
+          <div class="category-info">
+            <div class="category-number">Category 05</div>
+            <h2>🔊 Voice Lobby</h2>
+          </div>
+          <span class="category-badge badge-voice">🎤 User Limits Set</span>
+          <span class="toggle-icon">▼</span>
+        </div>
+        <div class="category-body" style="max-height:2000px;padding:20px 24px 24px;">
+          <div class="voice-grid">
+            <div class="voice-item special">
+              <span class="v-icon">🔊</span>
+              <div class="v-name">Waiting Room</div>
+              <div class="v-limit">♾️ No Limit</div>
+            </div>
+            <div class="voice-item">
+              <span class="v-icon">🔊</span>
+              <div class="v-name">Duo 1</div>
+              <div class="v-limit">👥 2</div>
+            </div>
+            <div class="voice-item">
+              <span class="v-icon">🔊</span>
+              <div class="v-name">Duo 2</div>
+              <div class="v-limit">👥 2</div>
+            </div>
+            <div class="voice-item">
+              <span class="v-icon">🔊</span>
+              <div class="v-name">Trio 1</div>
+              <div class="v-limit">👥 3</div>
+            </div>
+            <div class="voice-item">
+              <span class="v-icon">🔊</span>
+              <div class="v-name">Trio 2</div>
+              <div class="v-limit">👥 3</div>
+            </div>
+            <div class="voice-item">
+              <span class="v-icon">🔊</span>
+              <div class="v-name">Squad 1</div>
+              <div class="v-limit">👥 4</div>
+            </div>
+            <div class="voice-item">
+              <span class="v-icon">🔊</span>
+              <div class="v-name">Squad 2</div>
+              <div class="v-limit">👥 4</div>
+            </div>
+            <div class="voice-item afk">
+              <span class="v-icon">💤</span>
+              <div class="v-name">AFK</div>
+              <div class="v-limit">♾️ Auto-Move</div>
+            </div>
+          </div>
+          <div class="voice-note">
+            ⚠️ <strong>Important:</strong> Discord auto-deletes inactive VCs after 48h.
+            <span class="highlight-link" onclick="showToast('Dynamic voice channels = When someone joins Waiting Room, a new channel auto-creates for them. Batao to main implement kar dunga!')">Dynamic Voice Channels</span>
+            recommend kiye jaate hain.
+          </div>
+        </div>
+      </div>
+
+      <!-- CAT 6: STAFF AREA -->
+      <div class="category-card expanded">
+        <div class="category-header" onclick="toggle(this)">
+          <div class="category-icon-wrap">🛠️</div>
+          <div class="category-info">
+            <div class="category-number">Category 06 — 🔒 PRIVATE</div>
+            <h2>🛠️ Staff Area</h2>
+          </div>
+          <span class="category-badge badge-staff">🔒 Admins &amp; Mods Only</span>
+          <span class="toggle-icon">▼</span>
+        </div>
+        <div class="category-body" style="max-height:2000px;padding:20px 24px 24px;">
+          <div class="channel-list">
+            <div class="channel-item">
+              <span class="hash">#</span>
+              <span class="channel-name">🛡️┃staff-chat</span>
+              <span class="channel-tag tag-private">private</span>
+            </div>
+            <div class="channel-item">
+              <span class="hash">#</span>
+              <span class="channel-name">📜┃mod-logs</span>
+              <span class="channel-tag tag-private">private</span>
+            </div>
+            <div class="channel-item">
+              <span class="hash">#</span>
+              <span class="channel-name">🎫┃ticket-handle</span>
+              <span class="channel-tag tag-private">private</span>
+            </div>
+            <div class="channel-item recommended">
+              <div style="display:flex;align-items:center;gap:12px;width:100%;">
+                <span class="hash">#</span>
+                <span class="channel-name">📋┃staff-notes</span>
+                <span class="channel-tag tag-new">✨ new</span>
+              </div>
+              <div class="channel-desc">Internal notes, SOPs &amp; staff coordination</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ===== BOT INTEGRATION ===== -->
+    <div class="section-divider">
+      <span class="line"></span>
+      <span>🤖 Bot Integration Ready</span>
+      <span class="line"></span>
+    </div>
+
+    <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:28px;margin-bottom:30px;">
+      <p style="color:var(--text-secondary);font-size:0.9em;margin-bottom:18px;line-height:1.6;">
+        Tera <strong style="color:var(--text-primary);">All-in-One Discord Bot</strong> already in hai.
+        Bas ye commands run karo aur server blueprint ke hisaab se setup complete!
+      </p>
+      <div class="feature-grid">
+        <div class="feature-item"><span class="f-icon">🎵</span><span class="f-text"><strong>Music</strong>/play in Voice Lobby</span></div>
+        <div class="feature-item"><span class="f-icon">📺</span><span class="f-text"><strong>YouTube Alerts</strong>→ #new-video auto-post</span></div>
+        <div class="feature-item"><span class="f-icon">⬆️</span><span class="f-text"><strong>Leveling</strong>XP in #general-chat</span></div>
+        <div class="feature-item"><span class="f-icon">👋</span><span class="f-text"><strong>Welcome</strong>→ #✅┃verify channel</span></div>
+        <div class="feature-item"><span class="f-icon">🎭</span><span class="f-text"><strong>Auto-Role</strong>On #✅┃verify</span></div>
+        <div class="feature-item"><span class="f-icon">🛡️</span><span class="f-text"><strong>Mod Logs</strong>→ #📜┃mod-logs</span></div>
+        <div class="feature-item"><span class="f-icon">🔨</span><span class="f-text"><strong>Moderation</strong>Kick / Ban / Mute / Warn</span></div>
+        <div class="feature-item"><span class="f-icon">🎁</span><span class="f-text"><strong>Level Rewards</strong>Auto-role on level up</span></div>
+        <div class="feature-item"><span class="f-icon">🔒</span><span class="f-text"><strong>Lock / Unlock</strong>Channel lockdown</span></div>
+        <div class="feature-item"><span class="f-icon">📊</span><span class="f-text"><strong>Leaderboard</strong>/rank &amp; /leaderboard</span></div>
+      </div>
+    </div>
+
+    <!-- ===== BUDGET ===== -->
+    <div class="section-divider">
+      <span class="line"></span>
+      <span>💰 50k Budget Priority</span>
+      <span class="line"></span>
+    </div>
+
+    <div class="budget-grid">
+      <div class="budget-item p0">
+        <span class="b-emoji">🥇</span>
+        <h4>Free Hosting (Oracle Cloud)</h4>
+        <p>24/7 bot uptime — completely free. Oracle Cloud Free Tier setup karo.</p>
+        <span class="b-cost cost-free">₹0 FREE</span>
+      </div>
+      <div class="budget-item p1">
+        <span class="b-emoji">🥇</span>
+        <h4>Nitro Boosts</h4>
+        <p>Better quality, emoji slots, upload limits, server perks.</p>
+        <span class="b-cost cost-low">~₹2k-5k</span>
+      </div>
+      <div class="budget-item p2">
+        <span class="b-emoji">🥈</span>
+        <h4>Giveaway Prizes</h4>
+        <p>Nitro gifts &amp; game keys for community engagement &amp; growth.</p>
+        <span class="b-cost cost-mid">~₹10k-20k</span>
+      </div>
+      <div class="budget-item p3">
+        <span class="b-emoji">🥉</span>
+        <h4>Custom Emojis &amp; Banners</h4>
+        <p>Server branding — boost se mil jayenge ya free tools se banao.</p>
+        <span class="b-cost cost-high">~₹0-2k</span>
+      </div>
+      <div class="budget-item p2">
+        <span class="b-emoji">🎯</span>
+        <h4>YouTube Promotion</h4>
+        <p>Collaborations, shoutouts, and cross-promotion with other creators.</p>
+        <span class="b-cost cost-mid">~₹5k-10k</span>
+      </div>
+      <div class="budget-item p3">
+        <span class="b-emoji">🎨</span>
+        <h4>Server Design</h4>
+        <p>Custom banners, logos, welcome images, branding kit.</p>
+        <span class="b-cost cost-high">~₹1k-3k</span>
+      </div>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+      <p>
+        🚀 Built for <span class="gradient-text">Elite Gaming Community</span> &nbsp;·&nbsp;
+        Made with ❤️ by Codebuff AI
+      </p>
+      <p style="margin-top:6px;font-size:0.78em;">
+        6 Categories · 32 Channels · 8 Voice Channels · 16+ Bot Features · 50k Budget Optimized
+      </p>
+    </footer>
+
+  </div>
+
+  <!-- ===== TOAST ===== -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // ===== PARTICLE BACKGROUND =====
+    (function() {
+      const canvas = document.getElementById('particle-canvas');
+      const ctx = canvas.getContext('2d');
+      let particles = [];
+
+      function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      class Particle {
+        constructor() { this.reset(); }
+        reset() {
+          this.x = Math.random() * canvas.width;
+          this.y = Math.random() * canvas.height;
+          this.size = Math.random() * 1.5 + 0.3;
+          this.speedX = (Math.random() - 0.5) * 0.3;
+          this.speedY = (Math.random() - 0.5) * 0.3;
+          this.opacity = Math.random() * 0.5 + 0.1;
+        }
+        update() {
+          this.x += this.speedX;
+          this.y += this.speedY;
+          if (this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) this.reset();
+        }
+        draw() {
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(99, 102, 241, ${this.opacity})`;
+          ctx.fill();
+        }
+      }
+
+      const isMobile = window.innerWidth < 768;
+      const maxParticles = isMobile ? 25 : 70;
+      const divisor = isMobile ? 30000 : 15000;
+      const count = Math.min(maxParticles, Math.floor(canvas.width * canvas.height / divisor));
+      for (let i = 0; i < count; i++) particles.push(new Particle());
+
+      let mouseX = 0, mouseY = 0;
+      document.addEventListener('mousemove', e => { mouseX = e.clientX; mouseY = e.clientY; });
+
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (const p of particles) {
+          const dx = mouseX - p.x, dy = mouseY - p.y;
+          const dist = Math.sqrt(dx*dx + dy*dy);
+          if (dist < 200) {
+            p.x -= dx * 0.002;
+            p.y -= dy * 0.002;
+          }
+          p.update();
+          p.draw();
+        }
+        // Draw connections
+        for (let i = 0; i < particles.length; i++) {
+          for (let j = i+1; j < particles.length; j++) {
+            const dx = particles[i].x - particles[j].x;
+            const dy = particles[i].y - particles[j].y;
+            const dist = Math.sqrt(dx*dx + dy*dy);
+            if (dist < 120) {
+              ctx.beginPath();
+              ctx.moveTo(particles[i].x, particles[i].y);
+              ctx.lineTo(particles[j].x, particles[j].y);
+              ctx.strokeStyle = `rgba(99, 102, 241, ${0.05 * (1 - dist/120)})`;
+              ctx.lineWidth = 0.5;
+              ctx.stroke();
+            }
+          }
+        }
+        requestAnimationFrame(animate);
+      }
+      animate();
+    })();
+
+    // ===== TOGGLE CATEGORIES =====
+    function toggle(header) {
+      const card = header.parentElement;
+      const body = card.querySelector('.category-body');
+      const isExpanded = card.classList.contains('expanded');
+
+      if (isExpanded) {
+        card.classList.remove('expanded');
+        body.style.maxHeight = '0';
+        body.style.padding = '0 24px';
+      } else {
+        card.classList.add('expanded');
+        body.style.maxHeight = body.scrollHeight + 60 + 'px';
+        body.style.padding = '20px 24px 24px';
+      }
+    }
+
+    // ===== TOAST =====
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => toast.classList.remove('show'), 5000);
+    }
+
+    // ===== SMOOTH NUMBER COUNTER =====
+    document.querySelectorAll('[data-count]').forEach(el => {
+      const target = parseInt(el.dataset.count);
+      if (isNaN(target)) return;
+      if (target > 20) return; // skip 50k
+      let current = 0;
+      const step = Math.ceil(target / 30);
+      function countUp() {
+        current += step;
+        if (current > target) { el.textContent = target; return; }
+        el.textContent = current;
+        requestAnimationFrame(countUp);
+      }
+      setTimeout(countUp, 400);
+    });
+  </script>
+</body>
+</html>

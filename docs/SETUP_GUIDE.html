@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🤖 Bot Setup Guide — THE FOURTH WALL</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+      color: #e0e0e0;
+      min-height: 100vh;
+      padding: 2rem;
+    }
+    .container { max-width: 900px; margin: 0 auto; }
+    h1 {
+      text-align: center;
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(90deg, #9B59B6, #E74C3C, #2ECC71);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .subtitle {
+      text-align: center;
+      color: #888;
+      margin-bottom: 3rem;
+      font-size: 1.1rem;
+    }
+    .card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      backdrop-filter: blur(10px);
+    }
+    .card h2 {
+      color: #9B59B6;
+      margin-bottom: 1.5rem;
+      font-size: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .card h3 {
+      color: #2ECC71;
+      margin: 1.5rem 0 0.75rem;
+      font-size: 1.1rem;
+    }
+    .card p, .card li {
+      line-height: 1.8;
+      color: #ccc;
+      margin-bottom: 0.5rem;
+    }
+    .card ul, .card ol {
+      padding-left: 1.5rem;
+    }
+    .card ol li { margin-bottom: 0.75rem; }
+    .code-block {
+      background: rgba(0,0,0,0.4);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      margin: 0.75rem 0;
+      font-family: 'Fira Code', 'Cascadia Code', monospace;
+      font-size: 0.9rem;
+      color: #f0e68c;
+      overflow-x: auto;
+    }
+    .code-block .comment { color: #6a9955; }
+    .code-block .keyword { color: #569cd6; }
+    .code-block .string { color: #ce9178; }
+    .tag {
+      display: inline-block;
+      background: rgba(155,89,182,0.2);
+      border: 1px solid #9B59B6;
+      border-radius: 20px;
+      padding: 0.25rem 0.75rem;
+      font-size: 0.8rem;
+      color: #9B59B6;
+      margin: 0.25rem;
+    }
+    .warning {
+      background: rgba(231,76,60,0.1);
+      border: 1px solid #E74C3C;
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      margin: 1rem 0;
+    }
+    .warning strong { color: #E74C3C; }
+    .success {
+      background: rgba(46,204,113,0.1);
+      border: 1px solid #2ECC71;
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      margin: 1rem 0;
+    }
+    .success strong { color: #2ECC71; }
+    .step-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px; height: 28px;
+      background: #9B59B6;
+      border-radius: 50%;
+      font-size: 0.85rem;
+      font-weight: bold;
+      margin-right: 0.75rem;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      margin: 1.5rem 0;
+    }
+    @media (max-width: 600px) {
+      body { padding: 1rem; }
+      h1 { font-size: 1.8rem; }
+      .card { padding: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🤖 THE FOURTH WALL</h1>
+    <p class="subtitle">Bot Setup Guide — Hindi & English</p>
+
+    <!-- SECTION 1: Add bot to new server -->
+    <div class="card">
+      <h2>📌 1. Bot Ko Naye Server Mein Add Karna</h2>
+      <p>Kisi bhi doosre Discord server mein bot ko add karne ke liye invite link banana hoga.</p>
+
+      <h3>Step 1: Invite Link Generate Karo</h3>
+      <ol>
+        <li><strong>Discord Developer Portal</strong> kholo → <a href="https://discord.com/developers/applications" target="_blank" style="color:#9B59B6;">discord.com/developers/applications</a></li>
+        <li>Apni application (THE FOURTH WALL) par click karo</li>
+        <li>Left menu mein <strong>OAuth2 → URL Generator</strong> par jao</li>
+        <li><strong>Scopes</strong> mein select karo: <span class="tag">bot</span> <span class="tag">applications.commands</span></li>
+        <li><strong>Bot Permissions</strong> mein yeh select karo:
+          <br>📌 <span class="tag">Administrator</span> (recommended) ya yeh specific permissions:
+          <br><span class="tag">Manage Roles</span> <span class="tag">Manage Channels</span> <span class="tag">Kick Members</span> <span class="tag">Ban Members</span>
+          <br><span class="tag">Send Messages</span> <span class="tag">Manage Messages</span> <span class="tag">Embed Links</span> <span class="tag">Read Message History</span>
+          <br><span class="tag">Connect</span> <span class="tag">Speak</span> <span class="tag">Use Voice Activity</span> <span class="tag">Mute Members</span> <span class="tag">Move Members</span>
+        </li>
+        <li>Neechen generated <strong>URL copy karo</strong> aur browser mein kholo</li>
+        <li>Jaise server mein add karna hai, wahan select karo → Authorize</li>
+      </ol>
+
+      <h3>Step 2: Naye Server Mein Bot Ko Activate Karo</h3>
+      <p>Bot naye server mein join ho jayega, lekin kaam nahi karega jab tak <strong>authorize</strong> na karo.</p>
+      <div class="code-block">
+1. Server mein jao jahan bot add kiya hai<br>
+2. Discord mein jaakar command bhejo:<br>
+   <span style="color:#569cd6;">/password</span><br>
+3. Default password daalo: <span class="keyword">iamlight86928</span><br>
+   (agar tumne <span class="string">BOT_PASSWORD</span> env variable change kiya hai to woh daalo)
+      </div>
+      <div class="success">
+        <strong>✅ Ho gaya!</strong> Ab bot uss server mein bhi kaam karega — music, moderation, leveling, sab kuch.
+      </div>
+
+      <div class="warning">
+        <strong>⚠️ Important:</strong> Bot ka <code>config.authorizedGuildId</code> set hai. Password daalne ke baad hi naya server authorized hoga.
+      </div>
+    </div>
+
+    <!-- SECTION 2: Music Fix Info -->
+    <div class="card">
+      <h2>🎵 2. Music Play Fix — IP Discovery Error</h2>
+      <p>Agar bot voice channel join karta hai lekin gaana nahi bajata (VC se disconnect ho jata hai), to yeh <strong>Windows network issue</strong> hai.</p>
+
+      <h3>Yeh fixes try karo (order mein):</h3>
+
+      <h3>✅ Fix 1: Windows Firewall Allow Karo</h3>
+      <ol>
+        <li><strong>Windows Security</strong> kholo</li>
+        <li><strong>Firewall & Network Protection</strong> → <strong>Allow an app through firewall</strong></li>
+        <li><strong>Change Settings</strong> par click karo</li>
+        <li><strong>Allow another app</strong> → <strong>Browse</strong></li>
+        <li>Yeh path find karo: <code>C:\Program Files\nodejs\node.exe</code></li>
+        <li>Dono <strong>Private</strong> aur <strong>Public</strong> check karo → OK</li>
+      </ol>
+
+      <h3>✅ Fix 2: VPN / Proxy Band Karo</h3>
+      <p>Agar koi VPN ya proxy chala rahe ho (Cloudflare WARP, ProtonVPN, NordVPN, etc.) to usse <strong>band karo</strong>. Discord voice UDP ko VPNs ke saath problem hoti hai.</p>
+
+      <h3>✅ Fix 3: Discord Voice Region Change Karo</h3>
+      <ol>
+        <li>Apne Discord server mein jao</li>
+        <li>Server Settings → <strong>Voice Regions</strong></li>
+        <li><strong>India</strong> ya <strong>Singapore</strong> select karo</li>
+        <li>Save karo aur dubara try karo</li>
+      </ol>
+
+      <h3>✅ Fix 4: Virtual Adapters Disable Karo</h3>
+      <p>Agar aapke system mein multiple network adapters hain (VMware, VirtualBox, Hamachi, etc.) to unhe temporarily disable karo:</p>
+      <ol>
+        <li><code>Win + R</code> → <code>ncpa.cpl</code> likho → Enter</li>
+        <li>Sirf apne <strong>real WiFi/Ethernet</strong> adapter ko enable rakho</li>
+        <li>Baaki sab par right-click → <strong>Disable</strong></li>
+      </ol>
+
+      <h3>✅ Fix 5: Bot ko Administrator Mode Mein Chalao</h3>
+      <div class="code-block">
+1. Terminal / CMD ko <strong>Run as Administrator</strong> kholo<br>
+2. Phir bot start karo:<br>
+   <span style="color:#569cd6;">cd</span> discord-bot<br>
+   <span style="color:#569cd6;">npm start</span>
+      </div>
+
+      <h3>✅ Fix 6: Code Fixes Already Applied ✅</h3>
+      <p>Maine bot ke code mein yeh fixes kar diye hain:</p>
+      <ul>
+        <li><strong>skipFFmpeg: false</strong> kiya — ffmpeg ab properly use hoga</li>
+        <li><strong>leaveOnEmptyCooldown: 300s</strong> — bot turant nahi chhodega VC</li>
+        <li><strong>connectionTimeout: 30s</strong> — connection ke liye zyada time</li>
+        <li><strong>Auto-retry</strong> — IP discovery fail hone par 1 baar phir try karega</li>
+        <li><strong>Auto-reconnect</strong> — voice connection drop ho to reconnect karega</li>
+      </ul>
+    </div>
+
+    <!-- SECTION 3: 24/7 Deployment -->
+    <div class="card">
+      <h2>⚡ 3. Bot Ko 24/7 Kaise Chalayein (Deployment)</h2>
+      <p>Bot tabhi kaam karega jab <strong>chal raha ho</strong>. Agar computer band kiya to bot band ho jayega.</p>
+
+      <h3>Option A: Apne PC Par (Free, but 24/7 nahi)</h3>
+      <div class="code-block">
+<span class="comment"># Bot chalao:</span><br>
+<span style="color:#569cd6;">cd</span> discord-bot<br>
+<span style="color:#569cd6;">npm start</span><br><br>
+<span class="comment"># Background mein chalao (new terminal):</span><br>
+<span style="color:#569cd6;">start /B node</span> index.js
+      </div>
+      <p>⚠️ Computer band kiya to band — sirf testing ke liye.</p>
+
+      <h3>Option B: Free Hosting (Limited)</h3>
+      <p>Yeh free hain lekin <strong>music streaming ke liye sufficient RAM nahi hai</strong> (usually 512MB limit):</p>
+      <ul>
+        <li><strong>Railway.app</strong> — ₹0 (500 hrs/month free, credit card required)</li>
+        <li><strong>Render</strong> — Free tier (sleeps after inactivity)</li>
+        <li><strong>Fly.io</strong> — Free (256MB RAM, music ke liye kam)</li>
+      </ul>
+      <div class="warning">
+        <strong>⚠️ Music bot ke liye RAM important hai:</strong> Minimum <strong>1GB RAM</strong> chahiye. Free hosting par music properly nahi chalega.
+      </div>
+
+      <h3>Option C: VPS (Recommended ✅)</h3>
+      <p>Sabse accha option — 24/7 chalega aur music properly bajega:</p>
+      <table style="width:100%; border-collapse: collapse; margin: 1rem 0;">
+        <tr style="border-bottom:1px solid rgba(255,255,255,0.1);">
+          <th style="text-align:left; padding:0.5rem; color:#9B59B6;">Provider</th>
+          <th style="text-align:left; padding:0.5rem; color:#9B59B6;">Price</th>
+          <th style="text-align:left; padding:0.5rem; color:#9B59B6;">RAM</th>
+          <th style="text-align:left; padding:0.5rem; color:#9B59B6;">Setup</th>
+        </tr>
+        <tr style="border-bottom:1px solid rgba(255,255,255,0.05);">
+          <td style="padding:0.5rem;">Hetzner</td>
+          <td style="padding:0.5rem;">~₹300/mo</td>
+          <td style="padding:0.5rem;">2GB</td>
+          <td style="padding:0.5rem;">Easy (Linux)</td>
+        </tr>
+        <tr style="border-bottom:1px solid rgba(255,255,255,0.05);">
+          <td style="padding:0.5rem;">DigitalOcean</td>
+          <td style="padding:0.5rem;">~₹500/mo</td>
+          <td style="padding:0.5rem;">1GB</td>
+          <td style="padding:0.5rem;">Easy</td>
+        </tr>
+        <tr style="border-bottom:1px solid rgba(255,255,255,0.05);">
+          <td style="padding:0.5rem;">Hostinger VPS</td>
+          <td style="padding:0.5rem;">~₹250/mo</td>
+          <td style="padding:0.5rem;">1GB</td>
+          <td style="padding:0.5rem;">Very Easy</td>
+        </tr>
+        <tr>
+          <td style="padding:0.5rem;">A2 Hosting</td>
+          <td style="padding:0.5rem;">~₹400/mo</td>
+          <td style="padding:0.5rem;">1GB</td>
+          <td style="padding:0.5rem;">Medium</td>
+        </tr>
+      </table>
+
+      <h3>VPS Par Deploy Karne Ke Steps</h3>
+      <ol>
+        <li><strong>VPS le lo</strong> (Hetzner ya Hostinger recommend karte hain)</li>
+        <li><strong>SSH se connect karo</strong> (jaise Putty ya terminal se)</li>
+        <li>Requirements install karo:
+          <div class="code-block">
+<span style="color:#569cd6;">sudo apt update && sudo apt upgrade -y</span><br>
+<span style="color:#569cd6;">sudo apt install -y nodejs npm ffmpeg git</span>
+          </div>
+        </li>
+        <li>Bot files copy karo:
+          <div class="code-block">
+<span style="color:#569cd6;">git clone</span> [tumhara-repo-url]<br>
+<span style="color:#569cd6;">cd</span> discord-bot<br>
+<span style="color:#569cd6;">npm install</span>
+          </div>
+        </li>
+        <li><code>.env</code> file banao:
+          <div class="code-block">
+<span style="color:#569cd6;">nano</span> .env
+          </div>
+          <div class="code-block">
+DISCORD_TOKEN=tumhara_token_yahan<br>
+CLIENT_ID=tumhara_client_id<br>
+GUILD_ID=tumhara_main_server_id<br>
+OWNER_ID=tumhara_discord_user_id
+          </div>
+        </li>
+        <li><strong>PM2 install karo</strong> (bot crash hone par auto-restart):
+          <div class="code-block">
+<span style="color:#569cd6;">npm install -g pm2</span><br>
+<span style="color:#569cd6;">pm2 start index.js --name "discord-bot"</span><br>
+<span style="color:#569cd6;">pm2 save</span><br>
+<span style="color:#569cd6;">pm2 startup</span>  <span class="comment"># server restart par auto-start</span>
+          </div>
+        </li>
+      </ol>
+      <div class="success">
+        <strong>✅ VPS par bot 24/7 chalega!</strong> Kabhi band nahi hoga, aur music bhi properly bajega kyunki VPS par UDP ports open hote hain.
+      </div>
+    </div>
+
+    <!-- SECTION 4: Quick Commands -->
+    <div class="card">
+      <h2>📋 4. Quick Command Reference</h2>
+      <p>Bot ke saare commands ek nazar mein:</p>
+      <table style="width:100%; border-collapse: collapse; margin-top: 1rem;">
+        <tr style="border-bottom:1px solid rgba(255,255,255,0.1);">
+          <th style="text-align:left; padding:0.5rem; color:#9B59B6;">Command</th>
+          <th style="text-align:left; padding:0.5rem; color:#9B59B6;">Kya Karta Hai</th>
+        </tr>
+        <tr style="border-bottom:1px solid rgba(255,255,255,0.05);">
+          <td style="padding:0.5rem;"><code>/play &lt;song&gt;</code></td>
+          <td style="padding:0.5rem;">Gaana chalao (name ya link)</td>
+        </tr>
+        <tr style="border-bottom:1px solid rgba(255,255,255,0.05);">
+          <td style="padding:0.5rem;"><code>/skip</code></td>
+          <td style="padding:0.5rem;">Current gaana skip karo</td>
+        </tr>
+        <tr style="border-bottom:1px solid rgba(255,255,255,0.05);">
+          <td style="padding:0.5rem;"><code>/stop</code></td>
+          <td style="padding:0.5rem;">Music band karo aur bot VC se bahar nikalo</td>
+        </tr>
+        <tr style="border-bottom:1px solid rgba(255,255,255,0.05);">
+          <td style="padding:0.5rem;"><code>/queue</code></td>
+          <td style="padding:0.5rem;">Queue mein saare gaane dikhao</td>
+        </tr>
+        <tr style="border-bottom:1px solid rgba(255,255,255,0.05);">
+          <td style="padding:0.5rem;"><code>/nowplaying</code></td>
+          <td style="padding:0.5rem;">Abhi jo gaana baj raha hai, woh dikhao</td>
+        </tr>
+        <tr style="border-bottom:1px solid rgba(255,255,255,0.05);">
+          <td style="padding:0.5rem;"><code>/password</code></td>
+          <td style="padding:0.5rem;">Bot ko naye server mein authorize karo</td>
+        </tr>
+        <tr style="border-bottom:1px solid rgba(255,255,255,0.05);">
+          <td style="padding:0.5rem;"><code>/setup_server</code></td>
+          <td style="padding:0.5rem;">Server setup wizard (ORV role required)</td>
+        </tr>
+        <tr style="border-bottom:1px solid rgba(255,255,255,0.05);">
+          <td style="padding:0.5rem;"><code>/kick, /ban, /mute, /warn</code></td>
+          <td style="padding:0.5rem;">Moderation commands (ORV role required)</td>
+        </tr>
+      </table>
+    </div>
+
+    <hr>
+    <p style="text-align:center; color:#555; font-size:0.9rem;">
+      Made with ❤️ using discord-player & discord.js v14<br>
+      Setup guide generated on June 4, 2026
+    </p>
+  </div>
+</body>
+</html>
