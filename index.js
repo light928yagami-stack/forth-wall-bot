@@ -1,7 +1,14 @@
 // 🔴 IMPORTANT: Set FFMPEG_PATH BEFORE loading discord.js (which loads @discordjs/voice)
-const ffmpegPath = require('ffmpeg-static');
-if (ffmpegPath) {
-  process.env.FFMPEG_PATH = ffmpegPath;
+// Try to load ffmpeg-static — if unavailable (e.g. hosting limitation), bot continues without music
+let ffmpegPath;
+try {
+  ffmpegPath = require('ffmpeg-static');
+  if (ffmpegPath) {
+    process.env.FFMPEG_PATH = ffmpegPath;
+  }
+  console.log('🎵 ffmpeg-static loaded successfully');
+} catch (e) {
+  console.warn('⚠️ ffmpeg-static not available — music/voice features may be limited');
 }
 
 const { Client, GatewayIntentBits, Collection, REST, Routes, EmbedBuilder } = require('discord.js');
@@ -12,10 +19,11 @@ const { YoutubeiExtractor } = require('discord-player-youtubei');
 const fs = require('fs');
 const path = require('path');
 const http = require('http');
-const config = require('./config/config');
-const db = require('./utils/database');
-const youtubeChecker = require('./utils/youtubeChecker');
-const musicQueue = require('./utils/musicQueue');
+let server; // HTTP health check server — module-level so disconnect/crash handlers can close it
+const config = require('./src/config/config');
+const db = require('./src/utils/database');
+const youtubeChecker = require('./src/utils/youtubeChecker');
+const musicQueue = require('./src/utils/musicQueue');
 
 // Create Discord client with all necessary intents
 const client = new Client({
@@ -159,6 +167,16 @@ client.on('error', (error) => {
   console.error('🚨 Client error (non-critical):', error.message);
 });
 
+// 🔄 Auto-reconnect on disconnect — Discord WebSocket drops are normal
+client.on('disconnect', () => {
+  console.warn('🔌 Bot disconnected from Discord — exiting for PM2 restart');
+  youtubeChecker.stopPolling();
+  server?.close();
+  db.close();
+  client.destroy();
+  process.exit(1);
+});
+
 process.on('unhandledRejection', (error) => {
   // Interaction acknowledged/unknown — common Discord API errors, can ignore silently
   if (error?.code === 40060 || error?.code === 10062 || error?.status === 400 || error?.status === 404) {
@@ -170,8 +188,15 @@ process.on('unhandledRejection', (error) => {
 
 process.on('uncaughtException', (error) => {
   console.error('🚨 Uncaught exception:', error?.message || error);
-  // Don't exit immediately — let the process try to recover
-  // If it crashes again, Node will exit naturally
+  console.error('📋 Stack:', error?.stack || 'N/A');
+  // 🔄 Graceful exit — PM2 will auto-restart and bot recovers clean
+  try {
+    youtubeChecker.stopPolling();
+    server?.close();
+    db.close();
+    client.destroy();
+  } catch (e) { /* ignore cleanup errors */ }
+  process.exit(1);
 });
 
 // Store commands and cooldowns
@@ -184,7 +209,7 @@ musicQueue.setPlayer(player);
 
 // Load all command files
 const commands = [];
-const commandsPath = path.join(__dirname, 'commands');
+const commandsPath = path.join(__dirname, 'src/commands');
 
 function loadCommands(dir) {
   const items = fs.readdirSync(dir, { withFileTypes: true });
@@ -206,7 +231,7 @@ loadCommands(commandsPath);
 console.log(`✅ Loaded ${commands.length} commands`);
 
 // Load all event files
-const eventsPath = path.join(__dirname, 'events');
+const eventsPath = path.join(__dirname, 'src/events');
 const eventFiles = fs.readdirSync(eventsPath).filter(f => f.endsWith('.js'));
 for (const file of eventFiles) {
   const event = require(path.join(eventsPath, file));
@@ -290,11 +315,17 @@ async function start() {
     console.error('❌ Failed to load music extractors:', err.message);
   }
 
-  // Start YouTube checker — watch channel UCqd910Mq_lzlSzsINB1r1Pw
+  // Set config getter so youtubeChecker can read live config values
+  youtubeChecker.setConfigGetter(() => ({
+    youtubeChannelId: config.youtubeChannelId,
+    youtubeApiKey: config.youtubeApiKey,
+    youtubeCheckInterval: config.youtubeCheckInterval,
+  }));
+
+  // 📺 Start YouTube checker — watch configured channel
   // Notifications go to 🔔┃new-video channel (found by name)
+  // @everyone ping controlled by YOUTUBE_NOTIFY_EVERYONE in .env (default: OFF)
   youtubeChecker.startPolling(async (video) => {
-    const { EmbedBuilder } = require('discord.js');
-    
     for (const guild of client.guilds.cache.values()) {
       try {
         // Find 🔔┃new-video channel by name
@@ -309,20 +340,26 @@ async function start() {
             .setColor(config.embedColor)
             .setImage(video.thumbnail)
             .setTimestamp();
-          await newVideoChannel.send({ content: `@everyone **New video!** 🎬`, embeds: [embed] });
-          console.log(`📺 Notification sent to ${newVideoChannel.name} in ${guild.name}`);
+          
+          const notifyEveryone = config.youtubeNotifyEveryone;
+          const content = notifyEveryone
+            ? `@everyone **New video!** 🎬`
+            : `📹 **New video!** 🎬`;
+          
+          await newVideoChannel.send({ content, embeds: [embed] });
+          console.log(`📺 Notification sent to ${newVideoChannel.name} in ${guild.name}${notifyEveryone ? '' : ' (no @everyone)'}`);
         }
       } catch (err) {
         console.error(`YouTube notification error in ${guild.id}:`, err.message);
       }
     }
-  });
+  }, { notifyEveryone: config.youtubeNotifyEveryone });
 
-  // 🌐 Start HTTP health check server (needed for Render.com / fly.io hosting)
+    // 🌐 Start HTTP health check server (needed for Render.com / fly.io hosting)
   // Render needs the app to bind to a port so it knows the service is "alive"
   const PORT = process.env.PORT || 3000;
   
-  const server = http.createServer((req, res) => {
+  server = http.createServer((req, res) => {
     if (req.url === '/') {
       res.writeHead(200, { 'Content-Type': 'application/json' });
       res.end(JSON.stringify({

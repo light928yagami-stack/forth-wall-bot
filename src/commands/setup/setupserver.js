@@ -5,7 +5,7 @@ const db = require('../../utils/database');
 module.exports = {
   data: new SlashCommandBuilder()
     .setName('setup_server')
-    .setDescription('🚀 Auto-create the complete server structure (6 categories, 30+ channels)')
+    .setDescription('🚀 Auto-create the complete server structure (7 categories, 30+ channels)')
     .addBooleanOption(option =>
       option.setName('include_recommended')
         .setDescription('Include recommended channels? (milestones, looking-to-play, etc.)')
@@ -154,9 +154,30 @@ module.exports = {
     }
 
     // =============================================
-    // ===== CATEGORY 4: GAMING ZONE =====
+    // ===== CATEGORY 4: NOTIFICATIONS =====
     // =============================================
-    const cat4 = await createCategory('🎮 ┃ GAMING ZONE', 3);
+    const catNotif = await createCategory('🔔 ┃ NOTIFICATIONS', 3);
+    if (catNotif) {
+      // Read-only for @everyone
+      const readOnlyPerms = [
+        {
+          id: guild.id,
+          deny: [PermissionFlagsBits.SendMessages, PermissionFlagsBits.CreatePublicThreads, PermissionFlagsBits.CreatePrivateThreads],
+          allow: [PermissionFlagsBits.ViewChannel, PermissionFlagsBits.ReadMessageHistory],
+        },
+        {
+          id: client.user.id,
+          allow: [PermissionFlagsBits.ViewChannel, PermissionFlagsBits.SendMessages, PermissionFlagsBits.ManageMessages, PermissionFlagsBits.ManageChannels],
+        },
+      ];
+
+      await createTextChannel('⬆️┃level-up-and-ban', catNotif, readOnlyPerms);
+    }
+
+    // =============================================
+    // ===== CATEGORY 5: GAMING ZONE =====
+    // =============================================
+    const cat4 = await createCategory('🎮 ┃ GAMING ZONE', 4);
     if (cat4) {
       await createTextChannel('🛡️┃valorant-hub', cat4);
       await createTextChannel('⛏️┃minecraft-world', cat4);
@@ -169,7 +190,7 @@ module.exports = {
     // =============================================
     // ===== CATEGORY 5: VOICE LOBBY =====
     // =============================================
-    const cat5 = await createCategory('🔊 ┃ VOICE LOBBY', 4);
+    const cat5 = await createCategory('🔊 ┃ VOICE LOBBY', 5);
     if (cat5) {
       await createVoiceChannel('🔊 Waiting Room', cat5, 0);   // No limit
       await createVoiceChannel('🔊 Duo 1', cat5, 2);
@@ -182,9 +203,9 @@ module.exports = {
     }
 
     // =============================================
-    // ===== CATEGORY 6: STAFF AREA =====
+    // ===== CATEGORY 7: STAFF AREA =====
     // =============================================
-    const cat6 = await createCategory('🛠️ ┃ STAFF AREA', 5);
+    const cat6 = await createCategory('🛠️ ┃ STAFF AREA', 7);
     if (cat6) {
       // Pehle category ko hi private banao — @everyone ko ViewChannel se deny karo
       try {
@@ -231,7 +252,7 @@ module.exports = {
       .setDescription(`Your server has been transformed into the **Elite Gaming Blueprint**!`)
       .setColor(config.successColor)
       .addFields(
-        { name: '📂 Categories Created', value: `${progress.categories} / 6`, inline: true },
+        { name: '📂 Categories Created', value: `${progress.categories} / 7`, inline: true },
         { name: '📝 Channels Created', value: `${progress.channels}`, inline: true },
         { name: '✨ Recommended', value: includeRecommended ? '✅ Included' : '❌ Skipped', inline: true },
       )
@@ -253,6 +274,7 @@ module.exports = {
         '3️⃣ **/set_announcements** — YouTube alerts in 🔔┃new-video',
         '4️⃣ **/set_levelup_channel** — Level-up notifs',
         '5️⃣ **/help** — See all commands',
+        '6️⃣ **/fix_staff_channels** — Give ORV role access to staff channels',
       ].join('\n'),
       inline: false,
     });

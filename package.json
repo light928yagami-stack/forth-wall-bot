@@ -1,11 +1,42 @@
 {
-  "name": "discord-bot",
-  "version": "1.0.0",
-  "description": "All-in-One Discord Bot with Music, Leveling, YouTube Integration, Welcome, Security & Moderation",
+  "name": "forth-wall-bot",
+  "version": "2.0.0",
+  "description": "🤖 THE FORTH WALL — All-in-One Discord Bot with Music, Leveling, YouTube Notifications, Welcome, Security & Moderation (Hindi/English)",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",
-    "dev": "node index.js"
+    "dev": "node index.js",
+    "pm2": "pm2 start ecosystem.config.js",
+    "pm2:stop": "pm2 stop forth-wall-bot",
+    "pm2:restart": "pm2 restart forth-wall-bot",
+    "pm2:logs": "pm2 logs forth-wall-bot",
+    "pm2:status": "pm2 status",
+    "pm2:save": "pm2 save",
+    "pm2:monit": "pm2 monit"
+  },
+  "keywords": [
+    "discord",
+    "discord-bot",
+    "music-bot",
+    "discord-music",
+    "leveling",
+    "youtube-notifier",
+    "moderation",
+    "captcha-verification",
+    "discord-js",
+    "discord-player",
+    "hindi",
+    "hindi-bot",
+    "all-in-one"
+  ],
+  "author": "Harsh",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": ""
+  },
+  "engines": {
+    "node": ">=18.0.0"
   },
   "dependencies": {
     "@discord-player/extractor": "^7.2.0",
@@ -14,10 +45,13 @@
     "discord-api-types": "^0.38.48",
     "discord-player": "^7.1.0",
     "discord-player-youtubei": "^2.0.0",
-    "youtube-dl-exec": "^3.1.7",
     "discord.js": "^14.18.0",
     "dotenv": "^16.4.0",
     "ffmpeg-static": "^5.2.0",
-    "opusscript": "^0.1.0"
+    "opusscript": "^0.1.0",
+    "youtube-dl-exec": "^3.1.8"
+  },
+  "optionalDependencies": {
+    "pm2": "^5.4.0"
   }
 }

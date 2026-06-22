@@ -276,7 +276,7 @@ async function handleModalSubmit(interaction, client) {
 
   // Check password
   if (enteredPassword !== config.botPassword) {
-    return interaction.editReply(`❌ **Wrong password!** Access denied. Try again — password is: ||${config.botPassword}|| (click to reveal)`);
+    return interaction.editReply('❌ **Wrong password!** Access denied. Please try again.');
   }
 
   // ✅ Correct password! Authorize the guild

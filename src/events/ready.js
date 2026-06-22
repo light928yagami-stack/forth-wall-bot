@@ -1,9 +1,9 @@
-const { ActivityType, REST, Routes } = require('discord.js');
+const { ActivityType } = require('discord.js');
 const config = require('../config/config');
 const db = require('../utils/database');
 
 module.exports = {
-  name: 'ready',
+  name: 'clientReady',
   once: true,
   async execute(client) {
     console.log(`✅ Bot is online! Logged in as ${client.user.tag}`);
@@ -26,11 +26,16 @@ module.exports = {
       console.log('⚠️  Owner ID not set — Set OWNER_ID in .env for security DMs');
     }
 
-    // Check if YouTube API is configured
     if (config.youtubeApiKey && config.youtubeApiKey !== 'your_youtube_api_key_here') {
       console.log('📺 YouTube API configured - notifications active');
     } else {
       console.log('⚠️  YouTube API not configured - set YOUTUBE_API_KEY in .env');
+    }
+
+    // 🔑 Warn if default password is being used
+    const defaultPassword = process.env.BOT_PASSWORD;
+    if (!defaultPassword || defaultPassword === 'iamlight86928') {
+      console.warn('⚠️  WARNING: BOT_PASSWORD not set in .env! Using a random password. Set BOT_PASSWORD for security.');
     }
 
     // 🔓 Auto-authorize guilds that match GUILD_ID (in case of restart)
@@ -43,30 +48,13 @@ module.exports = {
       }
     }
 
-    // 📢 Register slash commands for ALL existing guilds (so commands work instantly)
-    try {
-      const rest = new REST({ version: '10' }).setToken(config.token);
-      const commandsData = [...client.commands.values()].map(cmd => cmd.data.toJSON());
-
-      for (const [guildId, guild] of client.guilds.cache) {
-        try {
-          await rest.put(
-            Routes.applicationGuildCommands(config.clientId, guildId),
-            { body: commandsData }
-          );
-          console.log(`✅ Commands registered for: ${guild.name}`);
-        } catch (e) {
-          console.error(`❌ Failed to register commands for ${guild.name}: ${e.message}`);
-        }
-      }
-      console.log(`✅ Registered commands for ${client.guilds.cache.size} guilds`);
-    } catch (err) {
-      console.error('❌ Failed to register guild commands on ready:', err.message);
-    }
+    // ℹ️ Commands already registered globally during startup (index.js registerCommands).
+    // No duplicate per-guild registration needed — prevents Discord API rate-limits.
+    console.log(`✅ Ready in ${client.guilds.cache.size} guild(s)`);
 
     // Set activity status
-    client.user.setActivity('Minecraft | /help', {
-      type: ActivityType.Playing,
+    client.user.setActivity('/help | All-In-One Discord Bot', {
+      type: ActivityType.Watching,
     });
   },
 };

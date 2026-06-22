@@ -2,7 +2,8 @@ const { EmbedBuilder } = require('discord.js');
 const config = require('../config/config');
 const db = require('./database');
 
-// 📌 Level-up-and-ban channel name
+// 📌 Level-up-and-ban channel name — match karo setup_server ke channel names
+// Setup server creates 'level-up-and-ban' as a dedicated channel
 const LEVEL_BAN_CHANNEL_NAME = 'level-up-and-ban';
 
 // Store the default mod-logs channel name patterns to search for
@@ -92,8 +93,11 @@ async function logModAction(guild, action, target, moderator, reason = 'No reaso
  */
 async function sendLevelBanNotification(guild, action, target, moderator, reason, durationText = null) {
   try {
+    // Search for channels containing "level-up-and-ban" or "level" in name
     const channel = guild.channels.cache.find(c =>
-      c.name.toLowerCase().includes(LEVEL_BAN_CHANNEL_NAME)
+      c.name.toLowerCase().includes(LEVEL_BAN_CHANNEL_NAME) ||
+      c.name.toLowerCase().includes('level-up') ||
+      c.name.toLowerCase().includes('level and ban')
     );
     if (!channel) return;
 

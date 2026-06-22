@@ -5,6 +5,37 @@ const db = require('../utils/database');
 // 🛡️ Anti-spam: prevent repeated DM notifications for the same guild
 const notifiedGuilds = new Map();
 
+/**
+ * Generate an invite link for a guild by finding a suitable text channel.
+ * Returns null if no invite could be created.
+ */
+async function generateInviteLink(guild) {
+  try {
+    // Find the first text channel where bot has CreateInstantInvite permission
+    const channels = await guild.channels.fetch();
+    const targetChannel = channels.find(c =>
+      c.type === 0 && // GUILD_TEXT
+      c.permissionsFor(guild.members.me)?.has('CreateInstantInvite')
+    );
+
+    if (!targetChannel) {
+      console.log(`⚠️ No suitable channel found for invite in ${guild.name}`);
+      return null;
+    }
+
+    const invite = await targetChannel.createInvite({
+      maxAge: 0,     // 0 = never expires (falls back to guild default settings)
+      maxUses: 0,     // Unlimited uses
+      reason: 'Bot owner invite for server monitoring',
+    });
+
+    return invite.url;
+  } catch (err) {
+    console.log(`⚠️ Could not create invite for ${guild.name}: ${err.message}`);
+    return null;
+  }
+}
+
 module.exports = {
   name: 'guildCreate',
   async execute(guild, client) {
@@ -21,6 +52,7 @@ module.exports = {
         try {
           const owner = await client.users.fetch(config.ownerId).catch(() => null);
           if (owner) {
+            const inviteUrl = await generateInviteLink(guild);
             const embed = new EmbedBuilder()
               .setTitle('🔐 Bot Added — Authorized Server')
               .setDescription(`Bot was added to **${guild.name}** (GUILD_ID match — auto-authorized)`)
@@ -33,10 +65,25 @@ module.exports = {
               )
               .setThumbnail(guild.iconURL({ dynamic: true, size: 256 }) || null)
               .setTimestamp();
-            await owner.send({ embeds: [embed] });
+
+            // Add invite link as clickable button if available
+            const components = [];
+            if (inviteUrl) {
+              const inviteRow = new ActionRowBuilder()
+                .addComponents(
+                  new ButtonBuilder()
+                    .setLabel('🔗 Join Server')
+                    .setStyle(ButtonStyle.Link)
+                    .setURL(inviteUrl)
+                );
+              components.push(inviteRow);
+            }
+
+            await owner.send({ embeds: [embed], components });
+            console.log(`📨 Sent authorized guild notification to owner for ${guild.name}`);
           }
         } catch (err) {
-          console.error('Could not DM owner about authorized guild join:', err.message);
+          console.error('❌ Could not DM owner about authorized guild join:', err.message);
         }
       }
       return;
@@ -129,6 +176,7 @@ module.exports = {
           try {
             const owner = await client.users.fetch(config.ownerId).catch(() => null);
             if (owner) {
+              const inviteUrl = await generateInviteLink(guild);
               const embed = new EmbedBuilder()
                 .setTitle('⏰ Password Timeout — Bot Left')
                 .setDescription(`Bot left **${guild.name}** because password was not entered in time.`)
@@ -140,10 +188,24 @@ module.exports = {
                 )
                 .setThumbnail(guild.iconURL({ dynamic: true, size: 256 }) || null)
                 .setTimestamp();
-              await owner.send({ embeds: [embed] });
+
+              const components = [];
+              if (inviteUrl) {
+                const inviteRow = new ActionRowBuilder()
+                  .addComponents(
+                    new ButtonBuilder()
+                      .setLabel('🔗 Join Server')
+                      .setStyle(ButtonStyle.Link)
+                      .setURL(inviteUrl)
+                  );
+                components.push(inviteRow);
+              }
+
+              await owner.send({ embeds: [embed], components });
+              console.log(`📨 Sent password timeout notification to owner for ${guild.name}`);
             }
           } catch (err) {
-            console.error('Could not DM owner about password timeout:', err.message);
+            console.error('❌ Could not DM owner about password timeout:', err.message);
           }
         }
 
@@ -169,6 +231,7 @@ module.exports = {
         try {
           const owner = await client.users.fetch(config.ownerId).catch(() => null);
           if (owner) {
+            const inviteUrl = await generateInviteLink(guild);
             const embed = new EmbedBuilder()
               .setTitle('🔑 New Server — Password Pending')
               .setDescription(`Bot was added to **${guild.name}** — waiting for password.`)
@@ -181,10 +244,24 @@ module.exports = {
               )
               .setThumbnail(guild.iconURL({ dynamic: true, size: 256 }) || null)
               .setTimestamp();
-            await owner.send({ embeds: [embed] });
+
+            const components = [];
+            if (inviteUrl) {
+              const inviteRow = new ActionRowBuilder()
+                .addComponents(
+                  new ButtonBuilder()
+                    .setLabel('🔗 Join Server')
+                    .setStyle(ButtonStyle.Link)
+                    .setURL(inviteUrl)
+                );
+              components.push(inviteRow);
+            }
+
+            await owner.send({ embeds: [embed], components });
+            console.log(`📨 Sent new server notification to owner for ${guild.name}`);
           }
         } catch (err) {
-          console.error('Could not DM owner about new server:', err.message);
+          console.error('❌ Could not DM owner about new server:', err.message);
         }
       }
     }

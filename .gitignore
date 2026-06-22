@@ -1,6 +1,42 @@
+# ─── Dependencies ────────────────────────────────────────
 node_modules/
+
+# ─── Environment & Secrets ──────────────────────────────
 .env
+.env.local
+.env.production
+
+# ─── Data Files (auto-generated) ────────────────────────
 data/*.json
 data/*.db
-NUL
+data/backups/*.json
 
+# ─── Log Files ──────────────────────────────────────────
+logs/*.txt
+logs/*.log
+logs/*.err
+
+# ─── OS Files ───────────────────────────────────────────
+NUL
+Thumbs.db
+.DS_Store
+Desktop.ini
+*.swp
+*.swo
+*~
+
+# ─── IDE / Editor Files ─────────────────────────────────
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+*.code-workspace
+
+# ─── PM2 ────────────────────────────────────────────────
+pm2-*.log
+.pm2/
+
+# ─── Misc ───────────────────────────────────────────────
+*.pid
+*.seed
+*.pid.lock

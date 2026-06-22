@@ -1,9 +1,15 @@
 const fs = require('fs');
 const path = require('path');
 
-const dataDir = path.join(__dirname, '..', 'data');
+const dataDir = path.join(__dirname, '..', '..', 'data');
 if (!fs.existsSync(dataDir)) {
   fs.mkdirSync(dataDir, { recursive: true });
+}
+
+// 📂 Backup directory — automatic hourly backups
+const backupDir = path.join(dataDir, 'backups');
+if (!fs.existsSync(backupDir)) {
+  fs.mkdirSync(backupDir, { recursive: true });
 }
 
 // In-memory database (auto-saves to JSON files)
@@ -27,6 +33,9 @@ const SETTING_COLUMNS = [
   'mod_logs_channel'
 ];
 
+// ⏰ Last backup timestamp per table (throttle to 1/hour)
+const lastBackupTime = new Map();
+
 /**
  * Load a JSON file, return empty object if doesn't exist
  */
@@ -40,10 +49,68 @@ function loadTable(name) {
 }
 
 /**
- * Save data to a JSON file
+ * 🔒 Atomic write — writes to a temp file first, then renames (never corrupts original)
+ */
+function atomicWrite(filePath, data) {
+  const tmpPath = filePath + '.tmp' + Date.now();
+  fs.writeFileSync(tmpPath, JSON.stringify(data, null, 2), 'utf8');
+  fs.renameSync(tmpPath, filePath);
+}
+
+/**
+ * 📦 Auto-backup — saves a copy to backups/ folder (max 1/hour per table)
+ */
+function autoBackup(name) {
+  const now = Date.now();
+  const lastBackup = lastBackupTime.get(name) || 0;
+  
+  // Only backup if 1 hour has passed since last backup
+  if (now - lastBackup < 3600000) return;
+  
+  lastBackupTime.set(name, now);
+  
+  try {
+    const srcPath = DB_FILES[name];
+    if (!fs.existsSync(srcPath)) return;
+    
+    const dateStr = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
+    const backupPath = path.join(backupDir, `${name}_${dateStr}.json`);
+    fs.copyFileSync(srcPath, backupPath);
+    console.log(`💾 Database backup: ${name} → backups/`);
+    
+    // 🧹 Clean old backups — keep last 10 only
+    cleanOldBackups(name);
+  } catch (err) {
+    console.warn(`⚠️ Backup failed for ${name}:`, err.message);
+  }
+}
+
+/**
+ * 🧹 Remove old backups for a table, keep only the 10 most recent
+ */
+function cleanOldBackups(name) {
+  try {
+    const files = fs.readdirSync(backupDir)
+      .filter(f => f.startsWith(name + '_'))
+      .map(f => ({ name: f, time: fs.statSync(path.join(backupDir, f)).mtimeMs }))
+      .sort((a, b) => b.time - a.time); // newest first
+    
+    if (files.length > 10) {
+      for (const file of files.slice(10)) {
+        fs.unlinkSync(path.join(backupDir, file.name));
+      }
+    }
+  } catch (err) {
+    // Silently ignore cleanup errors
+  }
+}
+
+/**
+ * Save data to a JSON file (atomic write + auto-backup)
  */
 function saveTable(name, data) {
-  fs.writeFileSync(DB_FILES[name], JSON.stringify(data, null, 2));
+  atomicWrite(DB_FILES[name], data);
+  autoBackup(name);
 }
 
 module.exports = {

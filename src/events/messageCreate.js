@@ -221,9 +221,7 @@ module.exports = {
     }
 
     // === LEVELING SYSTEM ===
-    // Only count messages in text channels, not DMs
-    if (!message.guild || message.author.bot) return;
-
+    // XP dena shuru karo
     const result = await addXP(guild.id, message.author.id);
     if (result && result.leveledUp) {
       // === LEVEL REWARDS: Auto-assign role on level up ===
